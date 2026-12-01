@@ -22,16 +22,16 @@ export default function Login(){
     return (
         <View>
             <Text>username</Text>
-            <TextInput onChangeText={setUsername}></TextInput>
+            <TextInput onChangeText={setUsername} id="username" ></TextInput>
 
             <Text>email addres</Text>
-            <TextInput onChangeText={setEmailAddress}></TextInput>
+            <TextInput onChangeText={setEmailAddress} id="email"></TextInput>
 
             <Text>password</Text>
-            <TextInput onChangeText={setPassword}></TextInput>
+            <TextInput secureTextEntry={true} onChangeText={setPassword} id="password" ></TextInput>
 
             <Text>password again</Text>
-            <TextInput onChangeText={setPasswordAgain}></TextInput>
+            <TextInput secureTextEntry={true} onChangeText={setPasswordAgain} id="password-again" ></TextInput>
 
             <Button title="Submit" onPress={onSubmit} />
         </View>
