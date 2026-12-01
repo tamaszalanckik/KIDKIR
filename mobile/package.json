@@ -4,6 +4,8 @@
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/ui": "~58.0.30",
+    "axios": "^1.21.1",
+    "dotenv": "^18.0.10",
     "expo": "~58.1.0",
     "expo-constants": "~58.0.13",
     "expo-device": "~58.0.5",
