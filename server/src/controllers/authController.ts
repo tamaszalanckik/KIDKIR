@@ -1,7 +1,7 @@
 import { type Request, type NextFunction, type Response } from "express";
 import { createHmac } from "node:crypto";
 
-import { isEmail, checkPassword } from "../utilities/authUtils";
+import { isEmail, checkPassword, validUsername, validPassword } from "../utilities/authUtils";
 
 import { userService, sessionService } from "../services";
 
@@ -23,13 +23,30 @@ export async function login(req:Request, res:Response, next:NextFunction) {
 
     const hash = createHmac("sha256", process.env.CRYPTO_SECRET!).update(`${Math.random() * Number(process.env.CRYPTO_NUMBER!)}`).digest("hex");
 
-    return res.status(200).json({ message : "Logged in successfully.", username : user.username, session : hash });
+    res.set("session", hash);
+    return res.status(200).json({ message : "Logged in successfully.", username : user.username });
 }
 
 export function logout(req:Request, res:Response, next:NextFunction) {
-    
+
 }
 
-export function register(req:Request, res:Response, next:NextFunction) {
+export async function register(req:Request, res:Response, next:NextFunction) {
+    const { username, email, password, confirmPassword } = req.body;
+    let { role } = req.body || "student";
+
+    if (!username || !email || !password || !confirmPassword) return res.status(400).json({ message  : "Not everything is provided." });
     
+    if (!isEmail(email)) return res.status(400).json({ message  : "The email is not given correctly." });
+    
+    if (password !== confirmPassword) return res.status(400).json({ message  : "The passwords do not match." });
+    
+    if (![ "teacher", "student" ].includes(role)) return res.status(400).json({ message  : "The role is not given correctly." });
+
+    if (!validUsername(username)) return res.status(400).json({ message  : "The username is not given correctly." });
+    if (!validPassword(password)) return res.status(400).json({ message  : "The password is not given correctly." });
+
+    const response = await userService.createUser(username, email, password, role);
+    if (!response) return res.status(500).json({ message  : "Internal server error." });
+    return res.status(200).json({ message : "Registered successfully.", response });
 }

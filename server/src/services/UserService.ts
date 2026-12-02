@@ -1,3 +1,4 @@
+import { hash } from "bcrypt";
 import type { UserRepository } from "../repositories";
 
 export class UserService {
@@ -13,5 +14,10 @@ export class UserService {
 
     async addSession(sessionID:string, userID:string) {
         return await this.repository.addSession(sessionID, userID);
+    }
+
+    async createUser(username:string, email:string, password:string, role:string) {
+        const hashedPassword = await hash(password, Number(process.env.SALT));
+        return await this.repository.createUser(username, email, hashedPassword, role);
     }
 }

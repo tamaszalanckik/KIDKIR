@@ -37,4 +37,17 @@ export default class UserRepository {
             console.error(error);
         }
     }
+
+    async createUser(username:string, email:string, password:string, role:string) {
+        try {
+            return await this.model.create({ 
+                username, 
+                email,
+                password, 
+                role 
+            });
+        } catch (error) {
+            console.error(error);
+        }
+    }
 }
