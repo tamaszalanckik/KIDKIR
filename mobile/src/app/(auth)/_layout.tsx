@@ -6,6 +6,9 @@ export default function AuthLayout(){
             <Tabs.Screen name="login" options={{
                 title: "Login"
             }}/>
+            <Tabs.Screen name="registration" options={{
+                title: "Registration"
+            }} />
         </Tabs>
     );
 }
