@@ -1,5 +1,5 @@
 import { RegistUserData } from "@/interfaces/userData";
-import Error from "@/interfaces/error";
+import Toast from "@/interfaces/toast";
 import { emailSchema, passwordSchema } from "@/schemas/userSchema";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { handleAuth } from "@/hooks/useAuth";
@@ -13,7 +13,7 @@ import { handleAuth } from "@/hooks/useAuth";
 
 export function regist(data: RegistUserData){
     const response = validate(data);
-    if(response.length === 0) return response;
+    if(response.length !== 0) return response;
 
     axios.post(`${process.env.BASE_URL!}/auth/register`, {
         body: data
@@ -30,39 +30,43 @@ export function regist(data: RegistUserData){
  * confirm password: validates it is the same as the password
  * 
  * @param data includes: username, email, password, and a password confirmation
- * @returns 
+ * @returns Error list that includes the error that the user made and it returns it to shows it as a toast
  */
 
-function validate(data: RegistUserData): Error[]{
-    const errors: Error[] = [];
+function validate(data: RegistUserData): Toast[]{
+    const errors: Toast[] = [];
 
     const { username, email, password, confirmPassword } = data;
 
     if(!username || username.trim() === "" || username.trim().length < 8 || !username.match("/[a-zA-z0-9áéíóúüűöő _.-]{8,20}/")) {
         errors.push({
             message: "Not a valid username",
-            detail: ""
+            detail: "",
+            type: "error"
         });
     }
 
     if(!email || email.trim() === "" || !emailSchema.safeParse(email).success){
         errors.push({
             message: "Not a valid email address",
-            detail: ""
+            detail: "",
+            type: "error"
         });
     }
 
     if(!password || password.trim() === "" || !passwordSchema.safeParse(password).success){
         errors.push({
             message: "Not a valid password",
-            detail: ""
+            detail: "",
+            type: "error"
         });
     }
 
     if(password !== confirmPassword){
         errors.push({
             message: "Passwords not matching",
-            detail: ""
+            detail: "",
+            type: "error"
         });
     }
 

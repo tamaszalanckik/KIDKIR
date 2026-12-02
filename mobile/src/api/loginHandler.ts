@@ -1,5 +1,5 @@
-import { auth, handleAuth } from "@/hooks/useAuth";
-import Error from "@/interfaces/error";
+import { handleAuth } from "@/hooks/useAuth";
+import Toast from "@/interfaces/toast";
 import { LoginUserData } from "@/interfaces/userData";
 import axios, { AxiosError, AxiosResponse } from "axios";
 
@@ -30,21 +30,23 @@ export function login(data: LoginUserData){
  * @returns Error list that includes the error that the user made and it returns it to shows it as a toast
  */
 
-function validate(data: LoginUserData): Error[]{
-    const errors: Error[] = [];
+function validate(data: LoginUserData): Toast[]{
+    const errors: Toast[] = [];
     const { identifier, password } = data;
 
     if(!identifier || identifier.trim() === ""){
         errors.push({
             message: "Please provide a username or email address",
-            detail: ""
+            detail: "",
+            type: "error"
         });
     }
 
     if(!password || password.trim() === ""){
         errors.push({
             message: "Please provide a password",
-            detail: ""
+            detail: "",
+            type: "error"
         });
     }
 
