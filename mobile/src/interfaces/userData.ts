@@ -1,8 +1,8 @@
 export interface RegistUserData{
     username: string;
-    emailAddress: string;
+    email: string;
     password: string;
-    passwordAgain: string;
+    confirmPassword: string;
 }
 
 export interface LoginUserData{
