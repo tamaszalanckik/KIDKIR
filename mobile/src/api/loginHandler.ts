@@ -1,7 +1,7 @@
-import { auth } from "@/hooks/useAuth";
+import { auth, handleAuth } from "@/hooks/useAuth";
 import Error from "@/interfaces/error";
 import { LoginUserData } from "@/interfaces/userData";
-import axios from "axios";
+import axios, { AxiosError, AxiosResponse } from "axios";
 
 export function login(data: LoginUserData){
     const response = validate(data);
@@ -10,14 +10,8 @@ export function login(data: LoginUserData){
     axios.post(`${process.env.BASE_URL!}/auth/login`, {
         body: data
     })
-    .then((res) => {
-        const { session } = res.headers;
-        const { username } = res.data;
-
-        auth.session = session;
-        auth.username = username;
-    })
-    .catch((err) => console.log(err));
+    .then((res: AxiosResponse) => handleAuth(res))
+    .catch((err: AxiosError) => console.log(err));
 }
 
 function validate(data: LoginUserData): Error[]{

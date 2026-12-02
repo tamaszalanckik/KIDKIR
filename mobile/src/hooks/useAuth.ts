@@ -1,6 +1,15 @@
 import UserAuth from "@/interfaces/userAuth";
+import { AxiosResponse } from "axios";
 
 export const auth: UserAuth = {
     session: null,
     username: null
 };
+
+export function handleAuth(res: AxiosResponse): void{
+    const { session } = res.headers;
+    const { username } = res.data;
+
+    auth.session = session;
+    auth.username = username;
+}

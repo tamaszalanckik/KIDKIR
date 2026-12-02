@@ -1,9 +1,18 @@
 import { RegistUserData } from "@/interfaces/userData";
 import Error from "@/interfaces/error";
 import { emailSchema, passwordSchema } from "@/schemas/userSchema";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { handleAuth } from "@/hooks/useAuth";
 
 export function regist(data: RegistUserData){
     const response = validate(data);
+    if(response.length === 0) return response;
+
+    axios.post(`${process.env.BASE_URL!}/auth/register`, {
+        body: data
+    })
+    .then((res: AxiosResponse) => handleAuth(res))
+    .catch((err: AxiosError) => console.log(err));
 }
 
 function validate(data: RegistUserData): Error[]{
