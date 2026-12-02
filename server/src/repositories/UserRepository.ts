@@ -25,4 +25,16 @@ export default class UserRepository {
             console.error(error);
         }
     }
+
+    async addSession(sessionID:string, userID:string) {
+        try {
+            return await this.model.update({ sessionID }, {
+                where : {
+                    ID : userID
+                }
+            });
+        } catch (error) {
+            console.error(error);
+        }
+    }
 }

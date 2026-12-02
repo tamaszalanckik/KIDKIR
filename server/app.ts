@@ -1,10 +1,24 @@
 import express from "express";
+import session from "express-session";
+import cookieParser from "cookie-parser";
 
 export const app = express();
 
 app.use(express.json());
 
 app.use(express.urlencoded({ extended: true }));
+
+app.use(cookieParser());
+
+app.use(session({
+    secret : process.env.SESSION_SECRET!,
+    cookie : {
+        httpOnly : true,
+        secure : true,
+        maxAge : 1000 * 60 * 60 * 24 * 7 // 1 week
+    },
+    resave : false
+}));
 
 const api = express();
 app.use("/api", api);
