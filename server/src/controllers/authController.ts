@@ -23,7 +23,7 @@ export async function login(req:Request, res:Response, next:NextFunction) {
 
     const hash = createHmac("sha256", process.env.CRYPTO_SECRET!).update(`${Math.random() * Number(process.env.CRYPTO_NUMBER!)}`).digest("hex");
 
-    return res.status(200).json({ message : "Logged in successfully.", username : user.username, hash });
+    return res.status(200).json({ message : "Logged in successfully.", username : user.username, session : hash });
 }
 
 export function logout(req:Request, res:Response, next:NextFunction) {
