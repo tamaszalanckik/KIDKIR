@@ -1,47 +1,39 @@
+import { auth } from "@/hooks/useAuth";
 import Error from "@/interfaces/error";
-import UserData from "@/interfaces/userData";
-import { emailSchema, passwordSchema } from "@/schemas/userSchema";
+import { LoginUserData } from "@/interfaces/userData";
 import axios from "axios";
 
-export function login(data: UserData){
+export function login(data: LoginUserData){
     const response = validate(data);
     if(response.length !== 0) return response;
 
-    axios.post(`${process.env.BASE_URL!}/login`, {
+    axios.post(`${process.env.BASE_URL!}/auth/login`, {
         body: data
     })
-    .then((res) => console.log(res))
+    .then((res) => {
+        const { session } = res.headers;
+        const { username } = res.data;
+
+        auth.session = session;
+        auth.username = username;
+    })
     .catch((err) => console.log(err));
 }
 
-function validate(data: UserData): Error[]{
+function validate(data: LoginUserData): Error[]{
     const errors: Error[] = [];
-    const { username, emailAddress, password, passwordAgain } = data;
+    const { identifier, password } = data;
 
-    if(!username || username.trim() === "" || username.trim().length < 8 || !username.match("/[a-zA-z0-9áéúőóüö _.-]{8,20}/")) {
+    if(!identifier || identifier.trim() === ""){
         errors.push({
-            message: "Not a valid username",
+            message: "Please provide a username or email address",
             detail: ""
         });
     }
 
-    if(!emailAddress || emailAddress.trim() === "" || !emailSchema.safeParse(emailAddress).success){
+    if(!password || password.trim() === ""){
         errors.push({
-            message: "Not a valid email address",
-            detail: ""
-        });
-    }
-
-    if(!password || password.trim() === "" || !passwordSchema.safeParse(password).success){
-        errors.push({
-            message: "Not a valid password",
-            detail: ""
-        });
-    }
-
-    if(password !== passwordAgain){
-        errors.push({
-            message: "Passwords not matching",
+            message: "Please provide a password",
             detail: ""
         });
     }
