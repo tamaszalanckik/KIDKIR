@@ -4,6 +4,13 @@ import { emailSchema, passwordSchema } from "@/schemas/userSchema";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { handleAuth } from "@/hooks/useAuth";
 
+/**
+ * This function gets the user registration data then pass it to validation, if everything correct it sends it to server
+ * 
+ * @param data includes: username, email, password, and a password confiramtion
+ * @returns Error list used for showing errors to users
+ */
+
 export function regist(data: RegistUserData){
     const response = validate(data);
     if(response.length === 0) return response;
@@ -15,12 +22,23 @@ export function regist(data: RegistUserData){
     .catch((err: AxiosError) => console.log(err));
 }
 
+/**
+ * This function validates the registration datas
+ * username: validates it only accepts english and hungarian upper or lower case letters numbers special characters: [' ', '_', '.', '-'] and the username is between 8 and 20 characters long
+ * email: validates if the email format is correct
+ * password: validates that is it longer than 12 character and less than 100, validates that it has upper, lower case letter, number and special character in it.
+ * confirm password: validates it is the same as the password
+ * 
+ * @param data includes: username, email, password, and a password confirmation
+ * @returns 
+ */
+
 function validate(data: RegistUserData): Error[]{
     const errors: Error[] = [];
 
     const { username, email, password, confirmPassword } = data;
 
-    if(!username || username.trim() === "" || username.trim().length < 8 || !username.match("/[a-zA-z0-9áéúőóüö _.-]{8,20}/")) {
+    if(!username || username.trim() === "" || username.trim().length < 8 || !username.match("/[a-zA-z0-9áéíóúüűöő _.-]{8,20}/")) {
         errors.push({
             message: "Not a valid username",
             detail: ""

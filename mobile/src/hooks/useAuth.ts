@@ -6,6 +6,16 @@ export const auth: UserAuth = {
     username: null
 };
 
+/**
+ * This functions gets a response from server
+ * Gets session from headers
+ * Gets username from data
+ *
+ * Then saves it
+ * 
+ * @param res 
+ */
+
 export function handleAuth(res: AxiosResponse): void{
     const { session } = res.headers;
     const { username } = res.data;
