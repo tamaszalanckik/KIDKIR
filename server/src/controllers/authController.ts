@@ -16,9 +16,14 @@ export async function login(req:Request, res:Response, next:NextFunction) {
     const user = response.dataValues;
     if (!checkPassword(password, user.password)) return res.status(400).json({ message  : "There is no user with this identifier and password combination." });
     
-    req.session.save();
+    await new Promise<void>((resolve, reject) => {
+        req.session.save((err) => {
+            if (err) reject(err);
+            else resolve();
+        });
+    });
 
-    const session = await sessionService.createSession(req.sessionID, req.session.cookie.maxAge!, user);
+    const session = await sessionService.createSession(req.sessionID, req.session.cookie.maxAge!);
     await userService.addSession(session.dataValues.ID, user.ID);
 
     const hash = createHmac("sha256", process.env.CRYPTO_SECRET!).update(`${Math.random() * Number(process.env.CRYPTO_NUMBER!)}`).digest("hex");
@@ -27,8 +32,13 @@ export async function login(req:Request, res:Response, next:NextFunction) {
     return res.status(200).json({ message : "Logged in successfully.", username : user.username });
 }
 
-export function logout(req:Request, res:Response, next:NextFunction) {
+export async function logout(req:Request, res:Response, next:NextFunction) {
+    const sessionID = req.sessionID;
+    
+    const session = await sessionService.deleteSession(sessionID);
+    if (!session) return res.status(400).json({ message  : "There is no user logged in." });
 
+    return res.status(200).json(session);
 }
 
 export async function register(req:Request, res:Response, next:NextFunction) {

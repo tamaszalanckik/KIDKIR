@@ -15,7 +15,7 @@ export function UserLoggedInWithSession(U: any, S: any) {
     S.hasOne(U, {
         foreignKey: "sessionID",
 
-        onDelete: "CASCADE",
+        onDelete: "SET NULL",
         onUpdate: "CASCADE",
     });
 

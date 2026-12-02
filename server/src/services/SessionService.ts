@@ -7,7 +7,11 @@ export class SessionService {
         this.repository = repository;
     }
 
-    async createSession(sessionID:string, maxage:number, user:any) {
-        return await this.repository.createSession(sessionID, maxage, user);
+    async createSession(sessionID:string, maxage:number) {
+        return await this.repository.createSession(sessionID, maxage);
+    }
+
+    async deleteSession(sessionID:string) {
+        return await this.repository.deleteSession(sessionID);
     }
 }
