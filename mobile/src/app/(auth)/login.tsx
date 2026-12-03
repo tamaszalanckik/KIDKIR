@@ -1,5 +1,8 @@
 import { login } from "@/api/loginHandler";
+import { showToast } from "@/utils/toast";
 import { useState } from "react";
+import Toast from "react-native-toast-message";
+import ToastOption from "../../interfaces/toast";
 import { View, Text, TextInput, StyleSheet, Button } from "react-native";
 
 export default function Login(){
@@ -13,18 +16,23 @@ export default function Login(){
         }
 
         const response = login(data);
+
+        response?.map((curr: ToastOption, index: number) => showToast(curr, index));
     }
 
     return (
-        <View>
-            <Text>identifier</Text>
-            <TextInput onChangeText={setIdentifier} id="identifier" ></TextInput>
+        <>
+            <View>
+                <Text>identifier</Text>
+                <TextInput onChangeText={setIdentifier} id="identifier" ></TextInput>
 
-            <Text>password</Text>
-            <TextInput secureTextEntry={true} onChangeText={setPassword} id="password" ></TextInput>
+                <Text>password</Text>
+                <TextInput secureTextEntry={true} onChangeText={setPassword} id="password" ></TextInput>
 
-            <Button title="Submit" onPress={onSubmit} />
-        </View>
+                <Button title="Submit" onPress={onSubmit} />
+            </View>
+            <Toast />
+        </>
     );
 }
 
