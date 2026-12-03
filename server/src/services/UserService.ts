@@ -12,6 +12,10 @@ export class UserService {
         return await this.repository.getUser(identifier, isEmail);
     }
 
+    async getUserFromID(id:string){
+        return await this.repository.getUserFromID(id);
+    }
+
     async addSession(sessionID:string, userID:string) {
         return await this.repository.addSession(sessionID, userID);
     }

@@ -12,7 +12,7 @@ export class SessionRepository {
                 session : sessionID
             });
         } catch (error) {
-            console.error(error);
+            throw error;
         }
     }
 
@@ -21,6 +21,18 @@ export class SessionRepository {
             return await this.model.destroy({
                 where : {
                     session : sessionID
+                }
+            });
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    async getSession(id:string) {
+        try {
+            return await this.model.getOne({
+                where : {
+                    ID : id
                 }
             });
         } catch (error) {

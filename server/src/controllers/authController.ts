@@ -1,9 +1,11 @@
 import { type Request, type NextFunction, type Response } from "express";
 import { createHmac } from "node:crypto";
 
-import { isEmail, checkPassword, validUsername, validPassword } from "../utilities/authUtils";
+import { isEmail, checkPassword, validUsername, validPassword, createSession } from "../utilities/authUtils";
 
 import { userService, sessionService } from "../services";
+
+export const activeSessions:any[] = [];
 
 export async function login(req:Request, res:Response, next:NextFunction) {
     const { identifier, password } = req.body;
@@ -23,22 +25,25 @@ export async function login(req:Request, res:Response, next:NextFunction) {
         });
     });
 
-    const session = await sessionService.createSession(req.sessionID, req.session.cookie.maxAge!);
-    await userService.addSession(session.dataValues.ID, user.ID);
+    const finished = await createSession(req, res, user.ID);
 
-    const hash = createHmac("sha256", process.env.CRYPTO_SECRET!).update(`${Math.random() * Number(process.env.CRYPTO_NUMBER!)}`).digest("hex");
-
-    res.set("session", hash);
-    return res.status(200).json({ message : "Logged in successfully.", username : user.username });
+    if (!finished) return res.status(200).json({ message : "Logged in successfully.", username : user.username });
 }
 
 export async function logout(req:Request, res:Response, next:NextFunction) {
     const sessionID = req.sessionID;
-    
-    const session = await sessionService.deleteSession(sessionID);
-    if (!session) return res.status(400).json({ message  : "There is no user logged in." });
 
-    return res.status(200).json(session);
+    const deletedSession = await sessionService.deleteSession(sessionID);
+    if (!deletedSession) return res.status(400).json({ message  : "There is no user logged in." });
+    
+    const { session } = req.body;
+    if (!session) return res.status(400).json({ message : "Authentication failed2." });
+
+    const sessionIndex = activeSessions.findIndex(e => e.hash === session);
+    if (sessionIndex === -1) return res.status(400).json({ message : "Authentication failed3." });
+    activeSessions.splice(sessionIndex, 1);
+
+    return res.status(200).json({ message  : "Logged out successfully." });
 }
 
 export async function register(req:Request, res:Response, next:NextFunction) {
@@ -58,5 +63,7 @@ export async function register(req:Request, res:Response, next:NextFunction) {
 
     const response = await userService.createUser(username, email, password, role);
     if (!response) return res.status(500).json({ message  : "Internal server error." });
-    return res.status(200).json({ message : "Registered successfully.", response });
+
+    const finished = await createSession(req, res, response.ID);
+    if (!finished) return res.status(200).json({ message : "Registered successfully.", username : response.username });
 }

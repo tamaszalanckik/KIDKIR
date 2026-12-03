@@ -50,4 +50,16 @@ export default class UserRepository {
             console.error(error);
         }
     }
+
+    async getUserFromID(id:string){
+        try {
+            return await this.model.findOne({
+                where : {
+                    ID : id
+                }
+            });
+        } catch (error) {
+            console.error(error);
+        }
+    }
 }

@@ -14,4 +14,8 @@ export class SessionService {
     async deleteSession(sessionID:string) {
         return await this.repository.deleteSession(sessionID);
     }
+
+    async getSession(id:string) {
+        return await this.repository.getSession(id);
+    }
 }

@@ -32,15 +32,15 @@ const models = model(sequelize);
         console.error("Failed to connect to the database", error);
     }
 
-    // try {
-    //     console.log("Trying to sync changes to the database...");
+    try {
+        console.log("Trying to sync changes to the database...");
 
-    //     await sequelize.sync({ force: true });
+        await sequelize.sync({ force: true });
 
-    //     console.log("Synced changes to the database");
-    // } catch (error) {
-    //     console.error("Failed to sync changes to the database", error);
-    // }
+        console.log("Synced changes to the database");
+    } catch (error) {
+        console.error("Failed to sync changes to the database", error);
+    }
 })();
 
 export default { Sequelize, sequelize, ...models };
