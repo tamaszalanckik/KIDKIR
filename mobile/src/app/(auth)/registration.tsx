@@ -1,9 +1,11 @@
 import { regist } from "@/api/registHandler";
 import { useState } from "react";
-import { View, Text, TextInput, Button } from "react-native";
+import { Text, TextInput, Button } from "react-native";
 import Toast from "react-native-toast-message";
 import ToastOption from "../../interfaces/toast";
 import { showToast } from "@/utils/toast";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { styles } from "@/styles/authStyles";
 
 export default function Registration(){
     const [username, setUsername] = useState<string>("");
@@ -25,23 +27,25 @@ export default function Registration(){
     }
 
     return (
-        <>
-            <View>
-                <Text>username</Text>
-                <TextInput onChangeText={setUsername} id="username" ></TextInput>
+        <SafeAreaProvider>
+            <SafeAreaView style={styles.container} >
+                <SafeAreaView style={styles.panel} >
+                    <Text>username</Text>
+                    <TextInput onChangeText={setUsername} id="username" style={styles.input} ></TextInput>
 
-                <Text>email</Text>
-                <TextInput onChangeText={setEmail} id="email" ></TextInput>
+                    <Text>email</Text>
+                    <TextInput onChangeText={setEmail} id="email" style={styles.input} ></TextInput>
 
-                <Text>password</Text>
-                <TextInput onChangeText={setPassword} id="password" ></TextInput>
+                    <Text>password</Text>
+                    <TextInput onChangeText={setPassword} id="password" style={styles.input} ></TextInput>
 
-                <Text>confirm password</Text>
-                <TextInput onChangeText={setConfirmPassword} id="confirmPassword" ></TextInput>
+                    <Text>confirm password</Text>
+                    <TextInput onChangeText={setConfirmPassword} id="confirmPassword" style={styles.input} ></TextInput>
 
-                <Button title="Submit" onPress={onSubmit} ></Button>
-            </View>
+                    <Button title="Submit" onPress={onSubmit} ></Button>
+                </SafeAreaView>
+            </SafeAreaView>
             <Toast />
-        </>
+        </SafeAreaProvider>
     )
 }

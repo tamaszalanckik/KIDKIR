@@ -3,7 +3,9 @@ import { showToast } from "@/utils/toast";
 import { useState } from "react";
 import Toast from "react-native-toast-message";
 import ToastOption from "../../interfaces/toast";
-import { View, Text, TextInput, StyleSheet, Button } from "react-native";
+import { Text, TextInput, Button } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { styles } from "@/styles/authStyles";
 
 export default function Login(){
     const [identifier, setIdentifier] = useState<string>("");
@@ -21,21 +23,19 @@ export default function Login(){
     }
 
     return (
-        <>
-            <View>
-                <Text>identifier</Text>
-                <TextInput onChangeText={setIdentifier} id="identifier" ></TextInput>
+        <SafeAreaProvider>
+            <SafeAreaView style={styles.container} >
+                <SafeAreaView style={styles.panel} >
+                    <Text>identifier</Text>
+                    <TextInput onChangeText={setIdentifier} id="identifier" style={styles.input} ></TextInput>
 
-                <Text>password</Text>
-                <TextInput secureTextEntry={true} onChangeText={setPassword} id="password" ></TextInput>
+                    <Text>password</Text>
+                    <TextInput secureTextEntry={true} onChangeText={setPassword} id="password" style={styles.input} ></TextInput>
 
-                <Button title="Submit" onPress={onSubmit} />
-            </View>
+                    <Button title="Submit" onPress={onSubmit} />
+                </SafeAreaView>
+            </SafeAreaView>
             <Toast />
-        </>
+        </SafeAreaProvider>
     );
 }
-
-const styles = StyleSheet.create({
-
-});
