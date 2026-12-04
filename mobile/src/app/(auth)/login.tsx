@@ -9,15 +9,15 @@ export default function Login(){
     const [identifier, setIdentifier] = useState<string>("");
     const [password, setPassword] = useState<string>("");
 
-    const onSubmit = () => {
+    const onSubmit = async () => {
         const data = {
             identifier,
             password,
         }
 
-        const response = login(data);
+        const response = await login(data);
 
-        response?.map((curr: ToastOption, index: number) => showToast(curr, index));
+        response.map((curr: ToastOption, index: number) => showToast(curr, index));
     }
 
     return (

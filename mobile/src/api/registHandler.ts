@@ -3,6 +3,7 @@ import Toast from "@/interfaces/toast";
 import { emailSchema, passwordSchema } from "@/schemas/userSchema";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { handleAuth } from "@/hooks/useAuth";
+import { errHandler, resHandler } from "@/utils/toastHandler";
 
 /**
  * This function gets the user registration data then pass it to validation, if everything correct it sends it to server
@@ -11,15 +12,22 @@ import { handleAuth } from "@/hooks/useAuth";
  * @returns Error list used for showing errors to users
  */
 
-export function regist(data: RegistUserData){
-    const response = validate(data);
-    if(response.length !== 0) return response;
+export async function regist(data: RegistUserData): Promise<Toast[]>{
+    const errors = validate(data);
+    if(errors.length !== 0) return errors;
 
-    axios.post(`${process.env.BASE_URL!}/auth/register`, {
+    const response = axios.post(`${process.env.BASE_URL!}/auth/register`, {
         body: data
     })
-    .then((res: AxiosResponse) => handleAuth(res))
-    .catch((err: AxiosError) => console.log(err));
+    .then((res: AxiosResponse) => {
+        handleAuth(res);
+        return resHandler(res);
+    })
+    .catch((err: AxiosError) => {
+        return errHandler(err);
+    });
+
+    return response;
 }
 
 /**

@@ -1,7 +1,14 @@
 import Toast from "react-native-toast-message";
 import ToastOption from "../interfaces/toast";
 
-export function showToast(toast: ToastOption, index: number): void {
+/**
+ * This function sets and renders the toast for the user
+ * 
+ * @param toast current toast
+ * @param index current index of toast array
+ */
+
+export function showToast(toast: ToastOption, index: number): void{
     const timer = 3000;
     setTimeout(() => {
         Toast.show({

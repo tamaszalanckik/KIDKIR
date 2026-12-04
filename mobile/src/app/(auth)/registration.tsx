@@ -11,7 +11,7 @@ export default function Registration(){
     const [password, setPassword] = useState<string>("");
     const [confirmPassword, setConfirmPassword] = useState<string>("");
 
-    const onSubmit = () => {
+    const onSubmit = async () => {
         const data = {
             username,
             email,
@@ -19,9 +19,9 @@ export default function Registration(){
             confirmPassword
         }
 
-        const response = regist(data);
+        const response = await regist(data);
 
-        response?.map((curr: ToastOption, index: number) => showToast(curr, index));
+        response.map((curr: ToastOption, index: number) => showToast(curr, index));
     }
 
     return (

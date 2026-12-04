@@ -1,6 +1,7 @@
 import { handleAuth } from "@/hooks/useAuth";
 import Toast from "@/interfaces/toast";
 import { LoginUserData } from "@/interfaces/userData";
+import { errHandler, resHandler } from "@/utils/toastHandler";
 import axios, { AxiosError, AxiosResponse } from "axios";
 
 /**
@@ -10,15 +11,23 @@ import axios, { AxiosError, AxiosResponse } from "axios";
  * @returns Error list used for showing errors to users
  */
 
-export function login(data: LoginUserData){
-    const response = validate(data);
-    if(response.length !== 0) return response;
+export async function login(data: LoginUserData): Promise<Toast[]>{
+    const errors = validate(data);
+    if(errors.length !== 0) return errors;
 
-    axios.post(`${process.env.BASE_URL!}/auth/login`, {
+    const response = await axios.post(`${process.env.BASE_URL!}/auth/login`, {
         body: data
     })
-    .then((res: AxiosResponse) => handleAuth(res))
-    .catch((err: AxiosError) => console.log(err));
+    .then((res: AxiosResponse) => {
+        handleAuth(res);
+
+        return resHandler(res);
+    })
+    .catch((err: AxiosError) => {
+        return errHandler(err);
+    });
+
+    return response;
 }
 
 /**
