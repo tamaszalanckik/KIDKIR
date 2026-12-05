@@ -3,7 +3,8 @@ import { AxiosResponse } from "axios";
 
 export const auth: UserAuth = {
     session: null,
-    username: null
+    username: null,
+    theme: "light"
 };
 
 /**

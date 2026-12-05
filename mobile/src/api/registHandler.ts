@@ -1,8 +1,9 @@
 import { RegistUserData } from "@/interfaces/userData";
-import Error from "@/interfaces/error";
-import { emailSchema, passwordSchema } from "@/schemas/userSchema";
+import Toast from "@/interfaces/toast";
+import { emailSchema, passwordSchema, usernameSchema } from "@/schemas/userSchema";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { handleAuth } from "@/hooks/useAuth";
+import { errHandler, resHandler } from "@/utils/toastHandler";
 
 /**
  * This function gets the user registration data then pass it to validation, if everything correct it sends it to server
@@ -11,15 +12,22 @@ import { handleAuth } from "@/hooks/useAuth";
  * @returns Error list used for showing errors to users
  */
 
-export function regist(data: RegistUserData){
-    const response = validate(data);
-    if(response.length === 0) return response;
+export async function regist(data: RegistUserData): Promise<Toast[]>{
+    const errors = validate(data);
+    if(errors.length !== 0) return errors;
 
-    axios.post(`${process.env.BASE_URL!}/auth/register`, {
+    const response = axios.post(`${process.env.BASE_URL!}/auth/register`, {
         body: data
     })
-    .then((res: AxiosResponse) => handleAuth(res))
-    .catch((err: AxiosError) => console.log(err));
+    .then((res: AxiosResponse) => {
+        handleAuth(res);
+        return resHandler(res);
+    })
+    .catch((err: AxiosError) => {
+        return errHandler(err);
+    });
+
+    return response;
 }
 
 /**
@@ -30,39 +38,43 @@ export function regist(data: RegistUserData){
  * confirm password: validates it is the same as the password
  * 
  * @param data includes: username, email, password, and a password confirmation
- * @returns 
+ * @returns Error list that includes the error that the user made and it returns it to shows it as a toast
  */
 
-function validate(data: RegistUserData): Error[]{
-    const errors: Error[] = [];
+function validate(data: RegistUserData): Toast[]{
+    const errors: Toast[] = [];
 
     const { username, email, password, confirmPassword } = data;
 
-    if(!username || username.trim() === "" || username.trim().length < 8 || !username.match("/[a-zA-z0-9áéíóúüűöő _.-]{8,20}/")) {
+    if(!username || username.trim() === "" || !usernameSchema.safeParse(username).success) {
         errors.push({
             message: "Not a valid username",
-            detail: ""
+            detail: "Must be between 8 and 20 character, only english and hungarian letters",
+            type: "error"
         });
     }
 
     if(!email || email.trim() === "" || !emailSchema.safeParse(email).success){
         errors.push({
             message: "Not a valid email address",
-            detail: ""
+            detail: "",
+            type: "error"
         });
     }
 
     if(!password || password.trim() === "" || !passwordSchema.safeParse(password).success){
         errors.push({
             message: "Not a valid password",
-            detail: ""
+            detail: "Must be longer than 12 characters number, upper, lower and special characters",
+            type: "error"
         });
     }
 
     if(password !== confirmPassword){
         errors.push({
             message: "Passwords not matching",
-            detail: ""
+            detail: "",
+            type: "error"
         });
     }
 
