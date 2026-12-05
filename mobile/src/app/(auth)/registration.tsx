@@ -1,7 +1,6 @@
 import { regist } from "@/api/registHandler";
 import { useRef, useState } from "react";
 import { Text, TextInput, Button } from "react-native";
-import Toast from "react-native-toast-message";
 import ToastOption from "../../interfaces/toast";
 import { showToast } from "@/utils/toast";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";

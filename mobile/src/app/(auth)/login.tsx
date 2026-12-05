@@ -1,7 +1,6 @@
 import { login } from "@/api/loginHandler";
 import { showToast } from "@/utils/toast";
 import { useRef, useState } from "react";
-import Toast from "react-native-toast-message";
 import ToastOption from "../../interfaces/toast";
 import { Text, TextInput, Button } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
