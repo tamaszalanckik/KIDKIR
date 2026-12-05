@@ -1,6 +1,6 @@
 import { RegistUserData } from "@/interfaces/userData";
 import Toast from "@/interfaces/toast";
-import { emailSchema, passwordSchema } from "@/schemas/userSchema";
+import { emailSchema, passwordSchema, usernameSchema } from "@/schemas/userSchema";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { handleAuth } from "@/hooks/useAuth";
 import { errHandler, resHandler } from "@/utils/toastHandler";
@@ -46,7 +46,7 @@ function validate(data: RegistUserData): Toast[]{
 
     const { username, email, password, confirmPassword } = data;
 
-    if(!username || username.trim() === "" || username.trim().length < 8 || !username.match("/[a-zA-z0-9áéíóúüűöő _.-]{8,20}/")) {
+    if(!username || username.trim() === "" || !usernameSchema.safeParse(username).success) {
         errors.push({
             message: "Not a valid username",
             detail: "",

@@ -6,6 +6,7 @@ import ToastOption from "../../interfaces/toast";
 import { showToast } from "@/utils/toast";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "@/styles/authStyles";
+import { colorPicker } from "@/styles/theme";
 
 export default function Registration(){
     const [username, setUsername] = useState<string>("");
@@ -30,19 +31,20 @@ export default function Registration(){
         <SafeAreaProvider>
             <SafeAreaView style={styles.container} >
                 <SafeAreaView style={styles.panel} >
-                    <Text>username</Text>
-                    <TextInput onChangeText={setUsername} id="username" style={styles.input} ></TextInput>
+                    <Text style={styles.title} >Registration</Text>
+                    <Text style={styles.text} >username</Text>
+                    <TextInput onChangeText={setUsername} placeholder="Your name" id="username" style={styles.input} ></TextInput>
 
-                    <Text>email</Text>
-                    <TextInput onChangeText={setEmail} id="email" style={styles.input} ></TextInput>
+                    <Text style={styles.text} >email</Text>
+                    <TextInput onChangeText={setEmail} placeholder="Your email address" id="email" style={styles.input} ></TextInput>
 
-                    <Text>password</Text>
-                    <TextInput onChangeText={setPassword} id="password" style={styles.input} ></TextInput>
+                    <Text style={styles.text} >password</Text>
+                    <TextInput secureTextEntry={true} onChangeText={setPassword} placeholder="Your password" id="password" style={styles.input} ></TextInput>
 
-                    <Text>confirm password</Text>
-                    <TextInput onChangeText={setConfirmPassword} id="confirmPassword" style={styles.input} ></TextInput>
+                    <Text style={styles.text} >confirm password</Text>
+                    <TextInput secureTextEntry={true} onChangeText={setConfirmPassword} placeholder="Your password again" id="confirmPassword" style={styles.input} ></TextInput>
 
-                    <Button title="Submit" onPress={onSubmit} ></Button>
+                    <Button title="Submit" onPress={onSubmit} color={colorPicker(4)} ></Button>
                 </SafeAreaView>
             </SafeAreaView>
             <Toast />
