@@ -49,7 +49,7 @@ function validate(data: RegistUserData): Toast[]{
     if(!username || username.trim() === "" || !usernameSchema.safeParse(username).success) {
         errors.push({
             message: "Not a valid username",
-            detail: "",
+            detail: "Must be between 8 and 20 character, only english and hungarian letters",
             type: "error"
         });
     }
@@ -65,7 +65,7 @@ function validate(data: RegistUserData): Toast[]{
     if(!password || password.trim() === "" || !passwordSchema.safeParse(password).success){
         errors.push({
             message: "Not a valid password",
-            detail: "",
+            detail: "Must be longer than 12 characters number, upper, lower and special characters",
             type: "error"
         });
     }

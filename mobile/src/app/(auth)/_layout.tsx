@@ -5,11 +5,11 @@ export default function AuthLayout(){
         <NativeTabs>
             <NativeTabs.Trigger name="login" >
                 <NativeTabs.Trigger.Label>Login</NativeTabs.Trigger.Label>
-                 <NativeTabs.Trigger.Icon sf="house.fill" md="home" />
+                 <NativeTabs.Trigger.Icon sf="square" md="square" />
             </NativeTabs.Trigger>
             <NativeTabs.Trigger name="registration" >
                 <NativeTabs.Trigger.Label>Registration</NativeTabs.Trigger.Label>
-                 <NativeTabs.Trigger.Icon sf="house.fill" md="home" />
+                 <NativeTabs.Trigger.Icon sf="circle" md="circle" />
             </NativeTabs.Trigger>
         </NativeTabs>
     );

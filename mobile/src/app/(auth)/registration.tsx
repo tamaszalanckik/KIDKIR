@@ -1,5 +1,5 @@
 import { regist } from "@/api/registHandler";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Text, TextInput, Button } from "react-native";
 import Toast from "react-native-toast-message";
 import ToastOption from "../../interfaces/toast";
@@ -13,6 +13,10 @@ export default function Registration(){
     const [email, setEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
     const [confirmPassword, setConfirmPassword] = useState<string>("");
+
+    const emailFieldRef = useRef<any>(null);
+    const passwordFieldRef = useRef<any>(null);
+    const confirmPasswordFieldRef = useRef<any>(null);
 
     const onSubmit = async () => {
         const data = {
@@ -33,16 +37,16 @@ export default function Registration(){
                 <SafeAreaView style={styles.panel} >
                     <Text style={styles.title} >Registration</Text>
                     <Text style={styles.text} >username</Text>
-                    <TextInput onChangeText={setUsername} placeholder="Your name" id="username" style={styles.input} ></TextInput>
+                    <TextInput onChangeText={setUsername} onSubmitEditing={() => { emailFieldRef?.current?.focus(); }} placeholder="Your name" id="username" style={styles.input} ></TextInput>
 
                     <Text style={styles.text} >email</Text>
-                    <TextInput onChangeText={setEmail} placeholder="Your email address" id="email" style={styles.input} ></TextInput>
+                    <TextInput onChangeText={setEmail} onSubmitEditing={() => { passwordFieldRef?.current?.focus(); }} ref={emailFieldRef} placeholder="Your email address" id="email" style={styles.input} ></TextInput>
 
                     <Text style={styles.text} >password</Text>
-                    <TextInput secureTextEntry={true} onChangeText={setPassword} placeholder="Your password" id="password" style={styles.input} ></TextInput>
+                    <TextInput secureTextEntry={true} onChangeText={setPassword} onSubmitEditing={() => { confirmPasswordFieldRef?.current?.focus(); }} ref={passwordFieldRef} placeholder="Your password" id="password" style={styles.input} ></TextInput>
 
                     <Text style={styles.text} >confirm password</Text>
-                    <TextInput secureTextEntry={true} onChangeText={setConfirmPassword} placeholder="Your password again" id="confirmPassword" style={styles.input} ></TextInput>
+                    <TextInput secureTextEntry={true} onChangeText={setConfirmPassword} onSubmitEditing={onSubmit} ref={confirmPasswordFieldRef} placeholder="Your password again" id="confirmPassword" style={styles.input} ></TextInput>
 
                     <Button title="Submit" onPress={onSubmit} color={colorPicker(4)} ></Button>
                 </SafeAreaView>
