@@ -39,7 +39,6 @@ export default function Login(){
                     <Button title="Submit" onPress={onSubmit} color={colorPicker(4)} />
                 </SafeAreaView>
             </SafeAreaView>
-            <Toast />
         </SafeAreaProvider>
     );
 }

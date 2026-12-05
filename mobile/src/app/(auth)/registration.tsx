@@ -51,7 +51,6 @@ export default function Registration(){
                     <Button title="Submit" onPress={onSubmit} color={colorPicker(4)} ></Button>
                 </SafeAreaView>
             </SafeAreaView>
-            <Toast />
         </SafeAreaProvider>
     )
 }
