@@ -1,11 +1,32 @@
-import express, {
-    type Request,
-    type Response,
-    type NextFunction,
-} from "express";
+import express from "express";
+import session from "express-session";
+import cookieParser from "cookie-parser";
+
+import errorMiddleware from "./src/middlewares/errorMiddleware";
 
 export const app = express();
 
-app.get("/", (req: Request, res: Response, next: NextFunction) => {
-    return res.status(200).json({ message: "Működik." });
-});
+app.use(express.json());
+
+app.use(express.urlencoded({ extended: true }));
+
+app.use(cookieParser());
+
+app.use(session({
+    secret : process.env.SESSION_SECRET!,
+    cookie : {
+        httpOnly : true,
+        secure : false,
+        maxAge : 1000 * 60 * 60 * 24 * 7 // 1 week
+    },
+    resave : false,
+    saveUninitialized : true,
+}));
+
+const api = express();
+app.use("/api", api);
+
+import { authRoutes } from "./src/routes/";
+api.use("/auth", authRoutes);
+
+app.use(...errorMiddleware);
