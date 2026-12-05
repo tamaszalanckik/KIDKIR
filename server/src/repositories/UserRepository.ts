@@ -1,3 +1,5 @@
+import { DBError } from "../errors";
+
 export default class UserRepository {
     private model;
 
@@ -22,7 +24,7 @@ export default class UserRepository {
                 });
             }
         } catch (error) {
-            console.error(error);
+            throw new DBError(error as Error);
         }
     }
 
@@ -34,7 +36,7 @@ export default class UserRepository {
                 }
             });
         } catch (error) {
-            console.error(error);
+            throw new DBError(error as Error);
         }
     }
 
@@ -47,7 +49,7 @@ export default class UserRepository {
                 role 
             });
         } catch (error) {
-            console.error(error);
+            throw new DBError(error as Error);
         }
     }
 
@@ -59,7 +61,7 @@ export default class UserRepository {
                 }
             });
         } catch (error) {
-            console.error(error);
+            throw new DBError(error as Error);
         }
     }
 }

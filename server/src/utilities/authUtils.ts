@@ -4,26 +4,10 @@ import bcrypt from "bcrypt";
 
 import { userService, sessionService } from "../services";
 import { activeSessions, } from "../controllers/authController";
-
-import z from "zod";
-const emailScheme = z.email();
-const usernameSchema = z.string().min(8).max(20).regex(/[a-zA-z0-9áéíóúüűöő _.-]/);
-const passwordSchema = z.string().min(12).max(100).regex(/.*[a-z].*/).regex(/.*[A-Z].*/).regex(/.*[0-9].*/).regex(/.*[#?!@$%^&*-].*/);
-
-export function isEmail(identifier:string):boolean {
-    return emailScheme.safeParse(identifier).success;
-}
+import { BadRequestError } from "../errors";
 
 export function checkPassword(password:string, hash:string):boolean {
     return bcrypt.compareSync(password, hash);
-}
-
-export function validUsername(username:string):boolean {
-    return usernameSchema.safeParse(username).success;
-}
-
-export function validPassword(password:string):boolean {
-    return passwordSchema.safeParse(password).success;
 }
 
 export async function createSession(req:Request, res:Response, id:string) {
@@ -31,8 +15,7 @@ export async function createSession(req:Request, res:Response, id:string) {
     try {
         session = await sessionService.createSession(req.sessionID, req.session.cookie.maxAge!);
     } catch (error) {
-        res.status(500).json({ message : "There is a user already logged in from this device." });
-        return true;
+        throw new BadRequestError("There is a user already logged in from this device.");
     }
     await userService.addSession(session.dataValues.ID, id);
 
@@ -46,6 +29,4 @@ export async function createSession(req:Request, res:Response, id:string) {
     console.log(activeSessions);
 
     res.set("session", hash);
-
-    return false;
 }

@@ -1,3 +1,5 @@
+import { DBError } from "../errors";
+
 export class SessionRepository {
     private model;
     
@@ -12,7 +14,7 @@ export class SessionRepository {
                 session : sessionID
             });
         } catch (error) {
-            throw error;
+            throw new DBError(error as Error);
         }
     }
 
@@ -24,7 +26,7 @@ export class SessionRepository {
                 }
             });
         } catch (error) {
-            console.error(error);
+            throw new DBError(error as Error);
         }
     }
 
@@ -36,7 +38,7 @@ export class SessionRepository {
                 }
             });
         } catch (error) {
-            console.error(error);
+            throw new DBError(error as Error);
         }
     }
 }
