@@ -23,7 +23,6 @@ export class UserService {
     }
 
     async createUser(username:string, email:string, password:string, confirmPassword:string, role:string) {
-
         if (!isEmail(email)) throw new ValidationError("The email is not given correctly.");
     
         if (password !== confirmPassword) throw new ValidationError("The passwords do not match.");

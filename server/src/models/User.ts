@@ -15,11 +15,18 @@ export default (sequelize: Sequelize) => {
                 type: DataTypes.STRING,
                 allowNull: false,
                 unique: true,
+                validate : {
+                    is : /[a-zA-z0-9áéíóúüűöő _.-]/,
+                    len : [8, 20]
+                }
             },
             email: {
                 type: DataTypes.STRING,
                 allowNull: false,
                 unique: true,
+                validate : {
+                    isEmail : true
+                }
             },
             password: {
                 type: DataTypes.STRING,
