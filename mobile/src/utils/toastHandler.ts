@@ -14,7 +14,7 @@ export function resHandler(res: AxiosResponse): Toast[]{
     const toast: Toast = {
         message,
         detail,
-        type: "succes"
+        type: "success"
     }
     
     return [toast];
