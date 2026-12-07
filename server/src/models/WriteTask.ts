@@ -21,7 +21,7 @@ export default (sequelize: Sequelize) => {
             },
             answer_description: {
                 type: DataTypes.STRING,
-                defaultValue: "No description provided."
+                defaultValue: "No description provided.",
             },
         },
         {

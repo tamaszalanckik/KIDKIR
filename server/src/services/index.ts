@@ -12,7 +12,4 @@ const sessionRepository = new SessionRepository(db.Sessions);
 const userService = new UserService(userRepository);
 const sessionService = new SessionService(sessionRepository);
 
-export {
-    userService,
-    sessionService
-}
+export { userService, sessionService };
