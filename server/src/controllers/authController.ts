@@ -59,8 +59,7 @@ export async function register(
     res: Response,
     next: NextFunction,
 ) {
-    const { username, email, password, confirmPassword } = req.body;
-    let { role } = req.body || "student";
+    const { username, email, password, confirmPassword, role = "student" } = req.body;
 
     if (!username || !email || !password || !confirmPassword)
         throw new BadRequestError("Not everything is provided.");

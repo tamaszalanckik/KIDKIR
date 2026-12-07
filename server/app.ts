@@ -1,10 +1,13 @@
 import express from "express";
 import session from "express-session";
 import cookieParser from "cookie-parser";
+import cors from "cors";
 
 import errorMiddleware from "./src/middlewares/errorMiddleware";
 
 export const app = express();
+
+app.use(cors());
 
 app.use(express.json());
 
