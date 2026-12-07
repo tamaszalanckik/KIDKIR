@@ -1,4 +1,4 @@
 export enum Role {
-    "student",
-    "teacher"
+    student = "student",
+    teacher = "teacher"
 }
