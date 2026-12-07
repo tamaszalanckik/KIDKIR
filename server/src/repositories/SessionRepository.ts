@@ -2,40 +2,40 @@ import { DBError } from "../errors";
 
 export class SessionRepository {
     private model;
-    
-    constructor (model:any) {
+
+    constructor(model: any) {
         this.model = model;
     }
 
-    async createSession(sessionID:string, maxage:number) {
+    async createSession(sessionID: string, maxage: number) {
         try {
             return await this.model.create({
-                expires_in : maxage,
-                session : sessionID
+                expires_in: maxage,
+                session: sessionID,
             });
         } catch (error) {
             throw new DBError(error as Error);
         }
     }
 
-    async deleteSession(sessionID:string) {
+    async deleteSession(sessionID: string) {
         try {
             return await this.model.destroy({
-                where : {
-                    session : sessionID
-                }
+                where: {
+                    session: sessionID,
+                },
             });
         } catch (error) {
             throw new DBError(error as Error);
         }
     }
 
-    async getSession(id:string) {
+    async getSession(id: string) {
         try {
             return await this.model.getOne({
-                where : {
-                    ID : id
-                }
+                where: {
+                    ID: id,
+                },
             });
         } catch (error) {
             throw new DBError(error as Error);

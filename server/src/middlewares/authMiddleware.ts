@@ -4,30 +4,37 @@ import { sessionService, userService } from "../services";
 import { createSession } from "../utilities/authUtils";
 import { NotFoundError } from "../errors";
 
-export async function isActive(req:Request, res:Response, next:NextFunction) {
+export async function isActive(
+    req: Request,
+    res: Response,
+    next: NextFunction,
+) {
     const { session } = req.body;
 
     if (!session) throw new NotFoundError("Authentication failed1.");
 
-    const currentSession = activeSessions.find(e => e.hash === session);
-    if (!currentSession) throw new NotFoundError("There is no user with this session.");
+    const currentSession = activeSessions.find((e) => e.hash === session);
+    if (!currentSession)
+        throw new NotFoundError("There is no user with this session.");
 
     const elapsedTimeShort = Date.now() - currentSession.generatedAt;
     if (elapsedTimeShort < currentSession.age) return next();
 
-    const response = await userService.getUserFromID(currentSession.userID)
-    if (!response) throw new NotFoundError("There is no user with this identifier.");
-    
+    const response = await userService.getUserFromID(currentSession.userID);
+    if (!response)
+        throw new NotFoundError("There is no user with this identifier.");
+
     const user = response.dataValues;
     if (!user.sessionID) throw new NotFoundError("There is no user logged in.");
 
     const sessionResponse = await sessionService.getSession(user.sessionID);
-    if (!sessionResponse) throw new NotFoundError("There is no session with this identifier.");
+    if (!sessionResponse)
+        throw new NotFoundError("There is no session with this identifier.");
 
     const longSession = sessionResponse.dateValues;
     const elapsedTimeLong = Date.now() - longSession.createdAt;
     if (elapsedTimeLong > longSession.expires_in) return logout(req, res, next);
-    
+
     await createSession(req, res, currentSession.userID);
     return next();
 }

@@ -12,16 +12,18 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(cookieParser());
 
-app.use(session({
-    secret : process.env.SESSION_SECRET!,
-    cookie : {
-        httpOnly : true,
-        secure : false,
-        maxAge : 1000 * 60 * 60 * 24 * 7 // 1 week
-    },
-    resave : false,
-    saveUninitialized : true,
-}));
+app.use(
+    session({
+        secret: process.env.SESSION_SECRET!,
+        cookie: {
+            httpOnly: true,
+            secure: false,
+            maxAge: 1000 * 60 * 60 * 24 * 7, // 1 week
+        },
+        resave: false,
+        saveUninitialized: true,
+    }),
+);
 
 const api = express();
 app.use("/api", api);
