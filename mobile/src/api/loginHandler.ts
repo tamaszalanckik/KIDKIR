@@ -15,9 +15,7 @@ export async function login(data: LoginUserData): Promise<Toast[]>{
     const errors = validate(data);
     if(errors.length !== 0) return errors;
 
-    const response = await axios.post(`${process.env.BASE_URL!}/auth/login`, {
-        body: data
-    })
+    const response = await axios.post(`http://localhost:1234/api/auth/login`, data)
     .then((res: AxiosResponse) => {
         handleAuth(res);
 

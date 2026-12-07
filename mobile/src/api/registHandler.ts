@@ -16,9 +16,7 @@ export async function regist(data: RegistUserData): Promise<Toast[]>{
     const errors = validate(data);
     if(errors.length !== 0) return errors;
 
-    const response = axios.post(`${process.env.BASE_URL!}/auth/register`, {
-        body: data
-    })
+    const response = axios.post(`http://localhost:8080/api/auth/register`, data)
     .then((res: AxiosResponse) => {
         handleAuth(res);
         return resHandler(res);
