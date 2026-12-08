@@ -20,10 +20,13 @@ export class Registration {
     protected password = signal<string>("");
     protected confirmPassword = signal<string>("");
     protected role = signal<Role>(Role.student);
+    protected session = signal<string>("");
 
     Register(){
-        // if(this.password == this.confirmPassword){
-            this.authService.register(this.username(),this.email(),this.password(),this.confirmPassword(),this.role()).subscribe({})
-        // }
+        if(this.password == this.confirmPassword){
+            this.authService.register(this.username(),this.email(),this.password(),this.confirmPassword(),this.role()).subscribe((res) => {
+                this.authService.session.set(res.headers.get("session") ?? "")
+            })
+        }
     }
 }
