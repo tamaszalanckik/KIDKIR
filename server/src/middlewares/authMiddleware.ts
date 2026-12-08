@@ -9,9 +9,9 @@ export async function isActive(
     res: Response,
     next: NextFunction,
 ) {
-    const { session } = req.body;
+    const session = req.get("session");
 
-    if (!session) throw new NotFoundError("Authentication failed1.");
+    if (!session) throw new NotFoundError("Authentication failed.");
 
     const currentSession = activeSessions.find((e) => e.hash === session);
     if (!currentSession)
