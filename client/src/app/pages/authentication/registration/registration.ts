@@ -3,7 +3,6 @@ import { FormsModule } from "@angular/forms";
 import { Role } from "../../../models/enums/role";
 import { Router } from "@angular/router";
 import { AuthService } from "../../../services/auth-service";
-import { Token } from "@angular/compiler";
 
 @Component({
     imports: [FormsModule],
@@ -26,7 +25,7 @@ export class Registration {
     Register(){
         if(this.password == this.confirmPassword){
             this.authService.register(this.username(),this.email(),this.password(),this.confirmPassword(),this.role()).subscribe((res) => {
-                this.session.set(res.headers.get("session") ?? "");
+                this.authService.session.set(res.headers.get("session") ?? "")
             })
         }
     }
