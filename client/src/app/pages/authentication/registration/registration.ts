@@ -3,6 +3,7 @@ import { FormsModule } from "@angular/forms";
 import { Role } from "../../../models/enums/role";
 import { Router } from "@angular/router";
 import { AuthService } from "../../../services/auth-service";
+import { Token } from "@angular/compiler";
 
 @Component({
     imports: [FormsModule],
@@ -20,10 +21,13 @@ export class Registration {
     protected password = signal<string>("");
     protected confirmPassword = signal<string>("");
     protected role = signal<Role>(Role.student);
+    protected session = signal<string>("");
 
     Register(){
-        // if(this.password == this.confirmPassword){
-            this.authService.register(this.username(),this.email(),this.password(),this.confirmPassword(),this.role()).subscribe({})
-        // }
+        if(this.password == this.confirmPassword){
+            this.authService.register(this.username(),this.email(),this.password(),this.confirmPassword(),this.role()).subscribe((res) => {
+                this.session.set(res.headers.get("session") ?? "");
+            })
+        }
     }
 }
