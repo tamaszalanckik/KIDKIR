@@ -23,9 +23,10 @@ export class Registration {
     protected session = signal<string>("");
 
     Register(){
-        if(this.password == this.confirmPassword){
+        if(this.password() == this.confirmPassword()){
             this.authService.register(this.username(),this.email(),this.password(),this.confirmPassword(),this.role()).subscribe((res) => {
                 this.authService.session.set(res.headers.get("session") ?? "")
+                console.log(this.authService.session())
             })
         }
     }
