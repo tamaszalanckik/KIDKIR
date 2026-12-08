@@ -19,7 +19,10 @@ function showError(
 
     const appError = error as AppError;
 
-    res.status(appError.status).json(appError);
+    res.status(appError.status).json({
+        ...appError,
+        message : appError.message
+    });
 }
 
 export default [notFound, showError];
