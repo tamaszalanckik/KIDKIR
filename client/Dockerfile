@@ -10,6 +10,6 @@ RUN mv /temp/dist/client /
 
 RUN rm -rf /temp/*
 
-WORKDIR client/
+WORKDIR /client
 
 CMD ["node", "server/server.mjs"]
