@@ -53,6 +53,7 @@
         "cross-env": "^10.1.0",
         "express-session": "^1.19.0",
         "mysql2": "^3.24.6",
-        "sequelize": "^6.37.8"
+        "sequelize": "^6.37.8",
+        "zod": "^4.6.7"
     }
 }

@@ -17,7 +17,7 @@ export async function isActive(
     if (!currentSession)
         throw new NotFoundError("There is no user with this session.");
 
-    const elapsedTimeShort = Date.now() - currentSession.generatedAt;
+    const elapsedTimeShort = Date.now() - Number(currentSession.generatedAt);
     if (elapsedTimeShort < currentSession.age) return next();
 
     const response = await userService.getUserFromID(currentSession.userID);
