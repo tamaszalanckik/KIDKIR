@@ -11,7 +11,7 @@ export async function isActive(
 ) {
     const session = req.get("session");
 
-    if (!session) throw new NotFoundError("Authentication failed1.");
+    if (!session) throw new NotFoundError("Authentication failed.");
 
     const currentSession = activeSessions.find((e) => e.hash === session);
     if (!currentSession)
