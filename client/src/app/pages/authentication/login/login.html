@@ -1,0 +1,11 @@
+<form>
+    <H1>Üdvözöljük újra!</H1>
+    @if (errorMessage != "") {
+        <h3>{{errorMessage}}</h3>
+    }
+    <input [(ngModel)] = "nameOrEmail" type="text" placeholder="Felhasználónév vagy e-mail cím">
+    <br>
+    <input [(ngModel)] = "password" type="text" placeholder="Adja meg jelszavát">
+    <br>
+    <input (click)="validateLogin()" type="submit" value="Bejelentkezés">
+</form>

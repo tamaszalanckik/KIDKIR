@@ -1,0 +1,17 @@
+<form>
+    <H1>Csatlakozzon hozzánk.</H1>
+    <input name="username" type="text" [(ngModel)] = username placeholder="Felhasználónév">
+    <br>
+    <input name="email" type="text" [(ngModel)] = email placeholder="Adja meg e-mail címét">
+    <br>
+    <input name="password" type="text" [(ngModel)] = password placeholder="Jelszó">
+    <br>
+    <input name="confirmPassword" type="text" [(ngModel)] = confirmPassword placeholder="Ismételje meg a jelszót">
+    <br>
+    <select  name = "role" [(ngModel)] = role>
+  <option [value]="Role.student">Student</option>
+  <option [value]="Role.teacher">Teacher</option>
+</select>
+    <br>
+    <input type="submit" (click)="Register()" value="Regisztráció">
+</form>
