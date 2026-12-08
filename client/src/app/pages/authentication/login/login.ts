@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { AuthService } from "../../../services/auth-service";
 import { Router } from "@angular/router";
@@ -13,19 +13,15 @@ export class Login {
     constructor(private authService: AuthService, private router: Router) {}
 
 
-    nameOrEmail = "";
-    password = "";
-    errorMessage = "";
+    nameOrEmail = signal<string>("");
+    password = signal<string>("");
+    errorMessage = signal<string>("");
 
     validateLogin(){
-        if(this.authService.login(this.nameOrEmail,this.password).subscribe({
-                }))
-            {
-                this.router.navigate([""])
-            }
-        else
-            {
-                this.errorMessage = "Hibás e-mail vagy jelszó"
-            }
+        this.authService.login(this.nameOrEmail(),this.password()).subscribe((res) => {
+            this.authService.session.set(res.headers.get("session") ?? "")
+            console.log(this.authService.session())
+        })
+         
     }
 }
