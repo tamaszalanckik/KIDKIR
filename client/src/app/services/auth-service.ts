@@ -11,11 +11,16 @@ export class AuthService {
 
   constructor(private http: HttpClient, private router: Router) {}
 
-  login(emailOrName: string, password: string): Observable<any> {
-    return this.http.post(`${this.baseUrl}/auth/login`, { emailOrName, password });
+  login(emailOrName: string, password: string): Observable<HttpResponse<any>> {
+    return this.http.post<HttpResponse<any>>(`${this.baseUrl}/auth/login`, { identifier:emailOrName, password },{observe:"response"});
   }
 
   register(username: string, email: string, password: string, confirmPassword:string, role:Role): Observable<HttpResponse<any>> {
     return this.http.post<HttpResponse<any>>(`${this.baseUrl}/auth/register`, { username, email, password , confirmPassword, role},{observe:"response"});
+  }
+
+  logout():Observable<HttpResponse<any>>{
+    this.session.set("")
+    return this.http.post<HttpResponse<any>>(`${this.baseUrl}/auth/logout`,null,{headers: {session: this.session()}});
   }
 }
