@@ -8,6 +8,8 @@ import errorMiddleware from "./src/middlewares/errorMiddleware";
 export const app = express();
 
 app.use(cors({
+    origin : "*",
+    credentials : true,
     exposedHeaders: ['session']
 }));
 
