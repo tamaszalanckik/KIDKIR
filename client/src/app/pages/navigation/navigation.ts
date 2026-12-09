@@ -13,6 +13,5 @@ export class Navigation {
 
     logout(){
         this.authService.logout().subscribe({})
-        console.log(this.authService.session)
     }
 }

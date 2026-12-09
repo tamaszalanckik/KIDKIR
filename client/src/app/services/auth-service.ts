@@ -12,15 +12,17 @@ export class AuthService {
   constructor(private http: HttpClient, private router: Router) {}
 
   login(emailOrName: string, password: string): Observable<HttpResponse<any>> {
-    return this.http.post<HttpResponse<any>>(`${this.baseUrl}/auth/login`, { identifier:emailOrName, password },{observe:"response"});
+    return this.http.post<HttpResponse<any>>(`${this.baseUrl}/auth/login`, { identifier:emailOrName, password },{observe:"response",withCredentials:true});
   }
 
   register(username: string, email: string, password: string, confirmPassword:string, role:Role): Observable<HttpResponse<any>> {
-    return this.http.post<HttpResponse<any>>(`${this.baseUrl}/auth/register`, { username, email, password , confirmPassword, role},{observe:"response"});
+    return this.http.post<HttpResponse<any>>(`${this.baseUrl}/auth/register`, { username, email, password , confirmPassword, role},{observe:"response",withCredentials:true});
   }
 
   logout():Observable<HttpResponse<any>>{
-    this.session.set("")
-    return this.http.post<HttpResponse<any>>(`${this.baseUrl}/auth/logout`,null,{headers: {session: this.session()}});
+    const temp:string = this.session()
+    const headers = new HttpHeaders().set('session', temp);
+    console.log(temp)
+    return this.http.post<HttpResponse<any>>(`${this.baseUrl}/auth/logout`,{},{headers,observe: 'response',withCredentials:true});
   }
 }
