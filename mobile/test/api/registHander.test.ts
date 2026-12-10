@@ -3,7 +3,7 @@ import { regist } from "../../src/api/registHandler";
 import { describe, test, expect } from "@jest/globals";
 
 describe("Testing regist", () => {
-    test("asd", async () => {
+    test("Registering kispista1", async () => {
         const user = {
             username: "kisspista1",
             email: "kiss.pista@gmail.com",

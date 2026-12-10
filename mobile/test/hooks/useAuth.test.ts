@@ -11,7 +11,7 @@ describe("Testing useAuth", () => {
             username : "kissferenc1"
         }
     } as unknown as AxiosResponse);
-    test("Should pass.", () => {
+    test("auth should have the given session and username", () => {
         expect(auth.session).toBe("Tengerisun");
         expect(auth.username).toBe("kissferenc1");
     });
