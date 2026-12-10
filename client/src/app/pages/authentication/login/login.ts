@@ -12,16 +12,26 @@ import { Router } from "@angular/router";
 export class Login {
     constructor(private authService: AuthService, private router: Router) {}
 
+    protected nameOrEmail = signal<string>("");
+    protected password = signal<string>("");
+    protected errorMessage = signal<string>("");
 
-    nameOrEmail = signal<string>("");
-    password = signal<string>("");
-    errorMessage = signal<string>("");
 
     validateLogin(){
-        this.authService.login(this.nameOrEmail(),this.password()).subscribe((res) => {
-            this.authService.session.set(res.headers.get("session") ?? "")
-            console.log(this.authService.session())
+        if(this.nameOrEmail() == "" || this.password() == ""){
+            this.errorMessage.set("Minden mező kitöltése kötelező!");
+            return;
+        }
+        this.authService.login(this.nameOrEmail(),this.password()).subscribe({
+            next: (res) => {
+                this.authService.session.set(res.headers.get("session") ?? "")
+                if(res.status == 200){
+                    this.errorMessage.set("Sikeres bejelentkezés!");
+                }
+            },
+            error: (err) => {
+                this.errorMessage.set("Nincs ilyen felhasználó vagy rossz jelszó!");
+            }
         })
-         
-    }
+    }        
 }

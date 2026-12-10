@@ -1,5 +1,6 @@
 <form>
     <H1>Üdvözöljük újra!</H1>
+    <p>{{ errorMessage() }}</p>
     <input name="nameOrEmail" [(ngModel)] = "nameOrEmail" type="text" placeholder="Felhasználónév vagy e-mail cím">
     <br>
     <input name="password" [(ngModel)] = "password" type="text" placeholder="Adja meg jelszavát">

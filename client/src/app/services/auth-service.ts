@@ -21,8 +21,6 @@ export class AuthService {
 
   logout():Observable<HttpResponse<any>>{
     const temp:string = this.session()
-    const headers = new HttpHeaders().set('session', temp);
-    console.log(temp)
-    return this.http.post<HttpResponse<any>>(`${this.baseUrl}/auth/logout`,{},{headers,observe: 'response',withCredentials:true});
+    return this.http.post<HttpResponse<any>>(`${this.baseUrl}/auth/logout`,{},{headers: {session: temp},observe: 'response',withCredentials:true});
   }
 }
