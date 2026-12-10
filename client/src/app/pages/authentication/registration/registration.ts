@@ -21,13 +21,31 @@ export class Registration {
     protected confirmPassword = signal<string>("");
     protected role = signal<Role>(Role.student);
     protected session = signal<string>("");
+    protected errorMessage = signal<string>("");
 
     Register(){
-        if(this.password() == this.confirmPassword()){
-            this.authService.register(this.username(),this.email(),this.password(),this.confirmPassword(),this.role()).subscribe((res) => {
-                this.authService.session.set(res.headers.get("session") ?? "")
-                console.log(this.authService.session())
-            })
+        if(this.username() == "" || this.email() == "" || this.password() == "" || this.confirmPassword() == ""){
+            this.errorMessage.set("Minden mező kitöltése kötelező!");
+            return;
         }
+        if(this.password() != this.confirmPassword()){
+            this.errorMessage.set("A jelszavak nem egyeznek!");
+            return;
+        }
+        this.authService.register(this.username(),this.email(),this.password(),this.confirmPassword(),this.role()).subscribe({
+            next: (res) => {
+                this.authService.session.set(res.headers.get("session") ?? "")
+                if(res.status == 200){
+                    this.errorMessage.set("Sikeres regisztráció!");
+                }
+            },
+            error: (err) => {
+                this.errorMessage.set("Hiba történt a regisztráció során!");
+                if(err.status == 409){
+                    this.errorMessage.set("Ez a felhasználónév vagy email már foglalt!");
+                }
+            }
+        })
     }
-}
+ }
+

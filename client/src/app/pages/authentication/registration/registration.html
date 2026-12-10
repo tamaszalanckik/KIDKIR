@@ -1,5 +1,6 @@
 <form>
     <H1>Csatlakozzon hozzánk.</H1>
+    <p>{{ errorMessage() }}</p>
     <input name="username" type="text" [(ngModel)] = username placeholder="Felhasználónév">
     <br>
     <input name="email" type="text" [(ngModel)] = email placeholder="Adja meg e-mail címét">
