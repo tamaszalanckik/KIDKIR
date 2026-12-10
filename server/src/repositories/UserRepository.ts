@@ -58,7 +58,7 @@ export default class UserRepository {
             });
         } catch (error) {
             if (error instanceof UniqueConstraintError) {
-                throw new BadRequestError("There is already a user with this username or email.", { ststus : 409 });
+                throw new BadRequestError("There is already a user with this username or email.", { status : 409 });
             }
             throw new DBError(error as Error);
         }
