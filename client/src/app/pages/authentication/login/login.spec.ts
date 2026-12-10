@@ -18,4 +18,32 @@ describe("Login", () => {
     it("should create", () => {
         expect(component).toBeTruthy();
     });
+
+    it("should fail login validation (provided nothing)", () => {
+        component.validateLogin();
+
+        expect((component as any).errorMessage()).toEqual("Minden mező kitöltése kötelező!");
+    });
+
+    it("should fail login validation (nameOrEmail provided)", () => {
+        (component as any).nameOrEmail.set("example@freemail.hu");
+        component.validateLogin();
+
+        expect((component as any).errorMessage()).toEqual("Minden mező kitöltése kötelező!");
+    });
+
+    it("should fail login validation (password provided)", () => {
+        (component as any).password.set("Password123!");
+        component.validateLogin();
+
+        expect((component as any).errorMessage()).toEqual("Minden mező kitöltése kötelező!");
+    });
+
+    it("should pass login validation (nameOrEmail, password provided)", () => {
+        (component as any).nameOrEmail.set("example@freemail.hu");
+        (component as any).password.set("Password123!");
+        component.validateLogin();
+
+        expect((component as any).errorMessage()).toEqual("");
+    });
 });
