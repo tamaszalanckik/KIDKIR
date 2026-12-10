@@ -4,6 +4,7 @@ import { emailSchema, passwordSchema, usernameSchema } from "@/schemas/userSchem
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { handleAuth } from "@/hooks/useAuth";
 import { errHandler, resHandler } from "@/utils/toastHandler";
+import { BASE_URL } from "./base";
 
 /**
  * This function gets the user registration data then pass it to validation, if everything correct it sends it to server
@@ -16,9 +17,10 @@ export async function regist(data: RegistUserData): Promise<Toast[]>{
     const errors = validate(data);
     if(errors.length !== 0) return errors;
 
-    const response = axios.post(`http://localhost:8080/api/auth/register`, data)
+    const response = axios.post(`${BASE_URL}/api/auth/register`, data)
     .then((res: AxiosResponse) => {
         handleAuth(res);
+
         return resHandler(res);
     })
     .catch((err: AxiosError) => {

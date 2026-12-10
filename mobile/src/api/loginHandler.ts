@@ -3,6 +3,7 @@ import Toast from "@/interfaces/toast";
 import { LoginUserData } from "@/interfaces/userData";
 import { errHandler, resHandler } from "@/utils/toastHandler";
 import axios, { AxiosError, AxiosResponse } from "axios";
+import { BASE_URL } from "./base";
 
 /**
  * This function gets the user login data then pass it to validation, if everything correct it sends it to server
@@ -15,7 +16,7 @@ export async function login(data: LoginUserData): Promise<Toast[]>{
     const errors = validate(data);
     if(errors.length !== 0) return errors;
 
-    const response = await axios.post(`http://localhost:1234/api/auth/login`, data)
+    const response = await axios.post(`${BASE_URL}/api/auth/login`, data)
     .then((res: AxiosResponse) => {
         handleAuth(res);
 
