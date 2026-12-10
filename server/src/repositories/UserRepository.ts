@@ -1,4 +1,5 @@
-import { DBError } from "../errors";
+import { UniqueConstraintError } from "sequelize";
+import { BadRequestError, DBError } from "../errors";
 
 export default class UserRepository {
     private model;
@@ -56,6 +57,9 @@ export default class UserRepository {
                 role,
             });
         } catch (error) {
+            if (error instanceof UniqueConstraintError) {
+                throw new BadRequestError("There is already a user with this username or email.", { ststus : 409 });
+            }
             throw new DBError(error as Error);
         }
     }
