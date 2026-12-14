@@ -19,7 +19,7 @@ jobs:
       - name: Setting workdir
         run: cd ./client
       - name: Installing dependencies
-        run: npm install
+        run: cd ./client npm install
       - name: Running test
         run: npm run test
       
