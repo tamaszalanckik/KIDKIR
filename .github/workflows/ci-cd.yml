@@ -1,0 +1,37 @@
+name: CI / CD
+
+on:
+  push:
+    branches: [ "test" ]
+  pull_request:
+    branches: [ "test" ]
+
+jobs:
+  client:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setting workdir
+        run: cd ./client 
+      - name: Installing dependencies
+        run: npm install
+      - name: Running test
+        run: npm run test
+      
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setting workdir
+        run: cd ./server 
+      - name: Installing dependencies
+        run: npm install
+      - name: Running test
+        run: npm run test
+  mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setting workdir
+        run: cd ./mobile 
+      - name: Installing dependencies
+        run: npm install
+      - name: Running test
+        run: npm run test
