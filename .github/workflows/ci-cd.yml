@@ -25,18 +25,29 @@ jobs:
   server:
     runs-on: ubuntu-latest
     steps:
-      - name: Setting workdir
-        run: cd ./server 
-      - name: Installing dependencies
-        run: npm install
-      - name: Running test
-        run: npm run test
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 26
+      - name: Installing dependencies & Running tests
+        working-directory: ./server
+        run: |
+          npm install
+          npm run test
+          
   mobile:
     runs-on: ubuntu-latest
     steps:
-      - name: Setting workdir
-        run: cd ./mobile 
-      - name: Installing dependencies
-        run: npm install
-      - name: Running test
-        run: npm run test
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 26
+      - name: Installing dependencies & Running tests
+        working-directory: ./mobile
+        run: |
+          npm install
+          npm run test
