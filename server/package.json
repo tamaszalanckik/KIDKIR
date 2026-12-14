@@ -26,11 +26,16 @@
         "db:remake": "npm run db:reset & npm run db:setup",
         "db:reload": "npm run db:remake & npm run db:seed",
         "db:reseed": "npm run db:seed:undo & npm run db:seed",
-        "db:dev": "npm run db:reset:dev & npm run db:create:dev & npm run db:migrate:dev"
+        "db:dev": "npm run db:reset:dev & npm run db:create:dev & npm run db:migrate:dev",
+        "test": "vitest"
     },
     "type": "module",
     "devDependencies": {
+        "@types/bcrypt": "^6.0.0",
+        "@types/cookie-parser": "^1.4.10",
+        "@types/cors": "^2.8.19",
         "@types/express": "^5.0.6",
+        "@types/express-session": "^1.19.0",
         "@types/node": "^26.6.5",
         "dotenv": "^18.0.9",
         "express": "^5.3.0",
@@ -43,8 +48,14 @@
         "typescript": "^7.0.2"
     },
     "dependencies": {
+        "bcrypt": "^6.0.0",
+        "cookie-parser": "^1.4.7",
+        "cors": "^2.8.6",
         "cross-env": "^10.1.0",
+        "express-session": "^1.19.0",
         "mysql2": "^3.24.6",
-        "sequelize": "^6.37.8"
+        "sequelize": "^6.37.8",
+        "vitest": "^5.1.2",
+        "zod": "^4.6.7"
     }
 }

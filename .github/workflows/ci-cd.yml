@@ -1,0 +1,53 @@
+name: CI / CD
+
+on:
+  push:
+    branches: [ "test" ]
+  pull_request:
+    branches: [ "test" ]
+
+jobs:
+  client:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Installing dependencies & Running tests
+        working-directory: ./client
+        run: |
+          npm install
+          npm run test
+          
+  server:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Installing dependencies & Running tests
+        working-directory: ./server
+        run: |
+          npm install
+          npm run test
+          
+  mobile:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Installing dependencies & Running tests
+        working-directory: ./mobile
+        run: |
+          npm install
+          npm run test

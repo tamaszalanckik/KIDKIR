@@ -16,8 +16,8 @@ module.exports = {
                 answer_value: "Szlovákia",
                 answer_description: "A térkép nem hazudik.",
             },
-            { 
-                ID: "wt-00-03", 
+            {
+                ID: "wt-00-03",
                 question: "6 + 4 - 15 = ?",
                 answer_value: "-5",
                 answer_description: "A számológép nem hazudik.",
