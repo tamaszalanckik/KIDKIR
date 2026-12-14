@@ -10,9 +10,9 @@ jobs:
   client:
     runs-on: ubuntu-latest
     steps:
+      - run: ls
       - name: Setting workdir
         run: cd ./client
-      - run: ls
       - name: Installing dependencies
         run: npm install
       - name: Running test
