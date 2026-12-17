@@ -1,18 +1,76 @@
-<form>
-    <H1>Csatlakozzon hozzánk.</H1>
-    <p>{{ errorMessage() }}</p>
-    <input name="username" type="text" [(ngModel)] = username placeholder="Felhasználónév">
-    <br>
-    <input name="email" type="text" [(ngModel)] = email placeholder="Adja meg e-mail címét">
-    <br>
-    <input name="password" type="text" [(ngModel)] = password placeholder="Jelszó">
-    <br>
-    <input name="confirmPassword" type="text" [(ngModel)] = confirmPassword placeholder="Ismételje meg a jelszót">
-    <br>
-    <select  name = "role" [(ngModel)] = role>
+<form [formGroup]="registrationForm" (ngSubmit)="Submit()">
+  <H1>Csatlakozzon hozzánk.</H1>
+  <p>{{ errorMessage() }}</p>
+  <input name="username" type="text"  placeholder="Felhasználónév" formControlName="username">
+  @if (registrationForm.controls.username.invalid && registrationForm.controls.username.touched) {
+    <div>
+      @if (registrationForm.controls.username.errors?.["required"]) {
+        <small>A név megadása kötelező</small>
+      }
+      @if (registrationForm.controls.username.errors?.["minlength"]) {
+        <small>A névnek minimum 8 karakterből kell álnia</small>
+      }
+      @if (registrationForm.controls.username.errors?.["maxlength"]) {
+        <small>A név maximum 20 karakter lehet</small>
+      }
+    </div>
+  }
+  <br>
+
+  <input name="email" type="text"  placeholder="Adja meg e-mail címét" formControlName="email">
+  @if (registrationForm.controls.email.invalid && registrationForm.controls.email.touched) {
+    <div>
+      @if (registrationForm.controls.email.errors?.["required"]) {
+        <small>A az e-mail megadása kötelező</small>
+      }
+      @if (registrationForm.controls.email.errors?.["email"]) {
+        <small>Érvényes e-mail címet adjon meg</small>
+      }
+    </div>
+  }
+  <br>
+
+  <input name="password" type="text"  placeholder="Jelszó" formControlName="password">
+  @if (registrationForm.controls.password.invalid && registrationForm.controls.password.touched) {
+    <div>
+      @if (registrationForm.controls.password.errors?.["required"]) {
+        <small>A jelszó megadása kötelező</small>
+      }
+      @if (registrationForm.controls.password.errors?.["minlength"]) {
+        <small>A jelszónak minimum 12 karakterből kell álnia</small>
+      }
+      @if (registrationForm.controls.password.errors?.["maxlength"]) {
+        <small>A jelszó maximum 100 karakter lehet</small>
+      }
+    </div>
+  }
+  <br>
+
+  <input name="confirmPassword" type="text"  placeholder="Ismételje meg a jelszót" formControlName="confirmpassword">
+  @if (registrationForm.controls.confirmpassword.invalid && registrationForm.controls.confirmpassword.touched) {
+    <div>
+      @if (registrationForm.controls.confirmpassword.errors?.["required"]) {
+        <small>A jelszó megismétlése kötelező</small>
+      }
+      @if (registrationForm.controls.confirmpassword.errors?.["minlength"]) {
+        <small>A jelszónak minimum 12 karakterből kell álnia</small>
+      }
+      @if (registrationForm.controls.confirmpassword.errors?.["maxlength"]) {
+        <small>A jelszó maximum 100 karakter lehet</small>
+      }
+    </div>
+  }
+  @if (registrationForm.hasError("passwordMismatch") && registrationForm.controls.confirmpassword.touched
+) {
+  <small>A jelszavak nem egyeznek.</small>
+}
+  <br>
+
+  <select  name = "role" formControlName="role">
   <option [value]="Role.student">Student</option>
   <option [value]="Role.teacher">Teacher</option>
 </select>
-    <br>
-    <input type="submit" (click)="Register()" value="Regisztráció">
+  <br>
+
+  <input type="submit" [disabled]="registrationForm.invalid" value="Regisztráció">
 </form>
