@@ -1,17 +1,17 @@
 import { Component, inject, signal } from "@angular/core";
-import { AbstractControl, FormControl, FormGroup, FormsModule, ReactiveFormsModule, ValidationErrors, Validators } from "@angular/forms";
+import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from "@angular/forms";
 import { Role } from "../../../models/enums/role";
 import { Router } from "@angular/router";
 import { AuthService } from "../../../services/auth-service";
 
 @Component({
-    imports: [ReactiveFormsModule, FormsModule],
+    imports: [ReactiveFormsModule],
     selector: "app-registration",
     styleUrl: "./registration.scss",
     templateUrl: "./registration.html",
 })
 export class Registration {
-    protected readonly authService = inject(AuthService)
+    protected readonly authService = inject(AuthService);
     protected readonly router = inject(Router);
     protected readonly Role = Role;
     protected session = signal<string>("");
@@ -43,11 +43,11 @@ export class Registration {
     }
 
     Submit(){
-        this.username.set(this.registrationForm.getRawValue().username!)
-        this.email.set(this.registrationForm.getRawValue().email!)
-        this.password.set(this.registrationForm.getRawValue().password!)
-        this.confirmPassword.set(this.registrationForm.getRawValue().confirmpassword!)
-        this.role.set(this.registrationForm.getRawValue().role!)
+        this.username.set(this.registrationForm.getRawValue().username!);
+        this.email.set(this.registrationForm.getRawValue().email!);
+        this.password.set(this.registrationForm.getRawValue().password!);
+        this.confirmPassword.set(this.registrationForm.getRawValue().confirmpassword!);
+        this.role.set(this.registrationForm.getRawValue().role!);
         this.Register();
     }
 
