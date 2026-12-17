@@ -1,21 +1,33 @@
-import { Component, signal } from "@angular/core";
-import { FormsModule } from "@angular/forms";
+import { Component, inject, signal } from "@angular/core";
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
 import { AuthService } from "../../../services/auth-service";
 import { Router } from "@angular/router";
 
 @Component({
-    imports: [FormsModule],
+    imports: [FormsModule, ReactiveFormsModule],
     selector: "app-login",
     styleUrl: "./login.scss",
     templateUrl: "./login.html",
 })
 export class Login {
-    constructor(private authService: AuthService, private router: Router) {}
+    protected readonly authService = inject(AuthService);
+    protected readonly router = inject(Router);
+
+    loginForm = new FormGroup({
+        nameOrEmail: new  FormControl<string>("",[Validators.required]),
+        password: new  FormControl<string>("",[Validators.required]),
+    })
 
     protected nameOrEmail = signal<string>("");
     protected password = signal<string>("");
     protected errorMessage = signal<string>("");
 
+    Submit()
+    {
+        this.nameOrEmail.set(this.loginForm.getRawValue().nameOrEmail!);
+        this.password.set(this.loginForm.getRawValue().password!);
+        this.validateLogin();
+    }
 
     validateLogin(){
         if(this.nameOrEmail() == "" || this.password() == ""){

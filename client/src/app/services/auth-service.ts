@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -9,7 +9,8 @@ export class AuthService {
   private baseUrl = 'http://localhost:1234/api';
   public session = signal<string>("")
 
-  constructor(private http: HttpClient, private router: Router) {}
+  protected readonly http = inject(HttpClient);
+  protected readonly router = inject(Router);
 
   login(emailOrName: string, password: string): Observable<HttpResponse<any>> {
     return this.http.post<HttpResponse<any>>(`${this.baseUrl}/auth/login`, { identifier:emailOrName, password },{observe:"response",withCredentials:true});

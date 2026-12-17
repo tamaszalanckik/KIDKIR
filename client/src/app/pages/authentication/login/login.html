@@ -1,9 +1,31 @@
-<form>
+<form [formGroup]="loginForm" (ngSubmit)="Submit()">
     <H1>Üdvözöljük újra!</H1>
     <p>{{ errorMessage() }}</p>
-    <input name="nameOrEmail" [(ngModel)] = "nameOrEmail" type="text" placeholder="Felhasználónév vagy e-mail cím">
+    <input name="nameOrEmail" formControlName="nameOrEmail" type="text" placeholder="Felhasználónév vagy e-mail cím">
+    @if (loginForm.controls.nameOrEmail.invalid && loginForm.controls.nameOrEmail.touched) {
+    <div>
+      @if (loginForm.controls.nameOrEmail.errors?.["required"]) {
+        <small>A felhasználónév vagy e-mail megadása kötelező</small>
+      }
+    </div>
+    }
     <br>
-    <input name="password" [(ngModel)] = "password" type="text" placeholder="Adja meg jelszavát">
+
+    <input name="password" formControlName="password" type="text" placeholder="Adja meg jelszavát">
+    @if (loginForm.controls.password.invalid && loginForm.controls.password.touched) {
+    <div>
+      @if (loginForm.controls.password.errors?.["required"]) {
+        <small>A jelszó megadása kötelező</small>
+      }
+      @if (loginForm.controls.password.errors?.["minlength"]) {
+        <small>A jelszónak minimum 12 karakterből kell álnia</small>
+      }
+      @if (loginForm.controls.password.errors?.["maxlength"]) {
+        <small>A jelszó maximum 100 karakter lehet</small>
+      }
+    </div>
+    }
     <br>
-    <input (click)="validateLogin()" type="submit" value="Bejelentkezés">
+
+    <input type="submit" [disabled]="loginForm.invalid" value="Bejelentkezés">
 </form>
