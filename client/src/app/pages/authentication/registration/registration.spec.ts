@@ -19,53 +19,258 @@ describe("Registration", () => {
         expect(component).toBeTruthy();
     });
 
-    it("should fail registration validation (nothing provided)", () => {
-        component.Register();
+    it("should pass validation", () => {
+        const form = (component as any).registrationForm;
 
-        expect((component as any).errorMessage()).toEqual("Minden mező kitöltése kötelező!");
+        form.setValue({
+            username: "example01",
+            email: "example@gmail.com",
+            password: "Password123!",
+            confirmpassword: "Password123!",
+            role: "student"
+        });
+
+        expect(form.controls.username.errors).toBeNull();
+        expect(form.controls.email.errors).toBeNull();
+        expect(form.controls.password.errors).toBeNull();
+        expect(form.controls.confirmpassword.errors).toBeNull();
+        expect(form.controls.role.errors).toBeNull();
     });
 
-    it("should fail registration validation (username provided)", () => {
-        (component as any).username("example");
-        component.Register();
+    it("should pass validation", () => {
+        const form = (component as any).registrationForm;
 
-        expect((component as any).errorMessage()).toEqual("Minden mező kitöltése kötelező!");
+        form.setValue({
+            username: "1example",
+            email: "example@cloud.com",
+            password: "Pasadwdasword123!",
+            confirmpassword: "Pasadwdasword123!",
+            role: "teacher"
+        });
+
+        expect(form.controls.username.errors).toBeNull();
+        expect(form.controls.email.errors).toBeNull();
+        expect(form.controls.password.errors).toBeNull();
+        expect(form.controls.confirmpassword.errors).toBeNull();
+        expect(form.controls.role.errors).toBeNull();
     });
 
-    it("should fail registration validation (username, email provided)", () => {
-        (component as any).username.set("example");
-        (component as any).email.set("example@freemail.hu");
-        component.Register();
+    it("should pass validation", () => {
+        const form = (component as any).registrationForm;
 
-        expect((component as any).errorMessage()).toEqual("Minden mező kitöltése kötelező!");
+        form.setValue({
+            username: "examplee",
+            email: "example@gmail.hu",
+            password: "Password123!",
+            confirmpassword: "Password123!",
+            role: "student"
+        });
+
+        expect(form.controls.username.errors).toBeNull();
+        expect(form.controls.email.errors).toBeNull();
+        expect(form.controls.password.errors).toBeNull();
+        expect(form.controls.confirmpassword.errors).toBeNull();
+        expect(form.controls.role.errors).toBeNull();
     });
 
-    it("should fail registration validation (username, email, password provided)", () => {
-        (component as any).username.set("example");
-        (component as any).email.set("example@freemail.hu");
-        (component as any).password.set("Password123!");
-        component.Register();
+    it("should fail validation, bc password", () => {
+        const form = (component as any).registrationForm;
 
-        expect((component as any).errorMessage()).toEqual("Minden mező kitöltése kötelező!");
+        form.setValue({
+            username: "example",
+            email: "example@gmail.hu",
+            password: "Password",
+            confirmpassword: "Password",
+            role: "student"
+        });
+
+        expect(form.controls.password.errors).not.toBeNull();
     });
 
-    it("should fail registration validation, password mismatch (username, email, password, password confirmation provided)", () => {
-        (component as any).username.set("example");
-        (component as any).email.set("example@freemail.hu");
-        (component as any).password.set("Password123!");
-        (component as any).confirmPassword.set("Password124!");
-        component.Register();
+    it("should fail validation, bc password", () => {
+        const form = (component as any).registrationForm;
 
-        expect((component as any).errorMessage()).toEqual("A jelszavak nem egyeznek!");
+        form.setValue({
+            username: "example",
+            email: "example@gmail.hu",
+            password: "password",
+            confirmpassword: "password",
+            role: "student"
+        });
+
+        expect(form.controls.password.errors).not.toBeNull();
     });
 
-    it("should pass registration validation (username, email, password, password confirmation provided)", () => {
-        (component as any).username.set("example");
-        (component as any).email.set("example@freemail.hu");
-        (component as any).password.set("Password123!");
-        (component as any).confirmPassword.set("Password123!");
-        component.Register();
+    it("should fail validation, bc password", () => {
+        const form = (component as any).registrationForm;
 
-        expect((component as any).errorMessage()).toEqual("");
+        form.setValue({
+            username: "example",
+            email: "example@gmail.hu",
+            password: "paword",
+            confirmpassword: "paword",
+            role: "student"
+        });
+
+        expect(form.controls.password.errors).not.toBeNull();
+    });
+
+    it("should fail validation, bc password", () => {
+        const form = (component as any).registrationForm;
+
+        form.setValue({
+            username: "example",
+            email: "example@gmail.hu",
+            password: "Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!",
+            confirmpassword: "Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!",
+            role: "student"
+        });
+
+        expect(form.controls.password.errors).not.toBeNull();
+    });
+
+    it("should fail validation, bc username", () => {
+        const form = (component as any).registrationForm;
+
+        form.setValue({
+            username: "example",
+            email: "example@gmail.hu",
+            password: "Password123!",
+            confirmpassword: "Password123!",
+            role: "student"
+        });
+
+        expect(form.controls.username.errors).not.toBeNull();
+    });
+
+    it("should fail validation, bc username", () => {
+        const form = (component as any).registrationForm;
+
+        form.setValue({
+            username: "exampl",
+            email: "example@gmail.hu",
+            password: "Password123!",
+            confirmpassword: "Password123!",
+            role: "student"
+        });
+
+        expect(form.controls.username.errors).not.toBeNull();
+    });
+
+    it("should fail validation, bc email", () => {
+        const form = (component as any).registrationForm;
+
+        form.setValue({
+            username: "exampleexampleexample",
+            email: "example@gmail.hu",
+            password: "Password123!",
+            confirmpassword: "Password123!",
+            role: "student"
+        });
+
+        expect(form.controls.username.errors).not.toBeNull();
+    });
+
+    it("should fail validation, bc email", () => {
+        const form = (component as any).registrationForm;
+
+        form.setValue({
+            username: "example01",
+            email: "example.com",
+            password: "Password123!",
+            confirmpassword: "Password123!",
+            role: "student"
+        });
+
+        expect(form.controls.email.errors).not.toBeNull();
+    });
+
+    it("should fail validation, bc password confirmation", () => {
+        const form = (component as any).registrationForm;
+
+        form.setValue({
+            username: "example01",
+            email: "example.com",
+            password: "Password123!",
+            confirmpassword: "Password",
+            role: "student"
+        });
+
+        expect(form.controls.confirmpassword.errors).not.toBeNull();
+    });
+
+    it("should fail validation, bc password confirmation", () => {
+        const form = (component as any).registrationForm;
+
+        form.setValue({
+            username: "example01",
+            email: "example.com",
+            password: "Password123!",
+            confirmpassword: "Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!Password123!",
+            role: "student"
+        });
+
+        expect(form.controls.confirmpassword.errors).not.toBeNull();
+    });
+
+    it("should fail validation, bc nothing is provided", () => {
+        const form = (component as any).registrationForm;
+
+        form.setValue({
+            username: "",
+            email: "",
+            password: "",
+            confirmpassword: "",
+            role: ""
+        });
+
+        expect(form.controls.username.errors).not.toBeNull();
+        expect(form.controls.email.errors).not.toBeNull();
+        expect(form.controls.password.errors).not.toBeNull();
+        expect(form.controls.confirmpassword.errors).not.toBeNull();
+        expect(form.controls.role.errors).not.toBeNull();
+    });
+
+    it("should fail validation, bc not everything provided", () => {
+        const form = (component as any).registrationForm;
+
+        form.setValue({
+            username: "example01",
+            email: "",
+            password: "Password123!",
+            confirmpassword: "",
+            role: ""
+        });
+
+        expect(form.controls.email.errors).not.toBeNull();
+        expect(form.controls.confirmpassword.errors).not.toBeNull();
+        expect(form.controls.role.errors).not.toBeNull();
+    });
+
+    it("should fail validation, bc not everything provided", () => {
+        const form = (component as any).registrationForm;
+
+        form.setValue({
+            username: "",
+            email: "example01@gmail.ru",
+            password: "",
+            confirmpassword: "Password123!",
+            role: "student"
+        });
+
+        expect(form.controls.username.errors).not.toBeNull();
+        expect(form.controls.password.errors).not.toBeNull();
+    });
+
+    it("should fail validation, bc password missmatch", () => {
+        const form = (component as any).registrationForm;
+
+        form.setValue({
+            username: "example01",
+            email: "example@gmail.hu",
+            password: "Password123!",
+            confirmpassword: "Password124!",
+            role: "student"
+        });
     });
 });
