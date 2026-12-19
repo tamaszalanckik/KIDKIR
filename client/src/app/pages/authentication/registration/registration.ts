@@ -57,6 +57,7 @@ export class Registration {
                 this.authService.session.set(res.headers.get("session") ?? "")
                 if(res.status == 200){
                     this.errorMessage.set("Sikeres regisztráció!");
+                    this.router.navigate(["/home"]);
                 }
             },
             error: (err) => {
