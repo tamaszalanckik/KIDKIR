@@ -12,9 +12,10 @@ import PickTask from "./PickTask";
 import TaskGroup from "./TaskGroup";
 import Class from "./Class";
 import UserAnswersTask from "./UserAnswersTask";
+import UserAttendsClass from "./UserAttendsClass";
 import {
     TaskGroupContainsTask,
-    UserAttendsClass,
+    UserDoesAttendClass,
     UserCreatesTaskGroup,
     UserHasCustomization,
     UserLoggedInWithSession,
@@ -24,7 +25,7 @@ import {
     TaskIsWriteTask,
     CardTaskContainsCard,
     PickTaskIncludesAnswer,
-    UserDoesAnswersTask,
+    UserDoesAnswerTask,
 } from "./relations";
 
 export default (sequelize: Sequelize) => {
@@ -40,9 +41,10 @@ export default (sequelize: Sequelize) => {
     const TaskGroups = TaskGroup(sequelize);
     const Classes = Class(sequelize);
     const UserAnswersTasks = UserAnswersTask(sequelize);
+    const UserAttendsClasses = UserAttendsClass(sequelize);
 
-    UserAttendsClass(Users, Classes);
-    UserDoesAnswersTask(Users, Tasks, UserAnswersTasks);
+    UserDoesAttendClass(Users, Classes, UserAttendsClasses);
+    UserDoesAnswerTask(Users, Tasks, UserAnswersTasks);
     TaskGroupContainsTask(TaskGroups, Tasks);
     UserHasCustomization(Users, Customizations);
     UserLoggedInWithSession(Users, Sessions);
@@ -67,5 +69,6 @@ export default (sequelize: Sequelize) => {
         TaskGroups,
         Classes,
         UserAnswersTasks,
+        UserAttendsClasses
     };
 };

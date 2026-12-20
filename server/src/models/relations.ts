@@ -115,9 +115,9 @@ export function PickTaskIncludesAnswer(P: any, A: any) {
     });
 }
 
-export function UserAttendsClass(U: any, C: any) {
+export function UserDoesAttendClass(U: any, C: any, UAC: any) {
     U.belongsToMany(C, {
-        through: "user_attends_class",
+        through: UAC,
         foreignKey: "userID",
 
         onDelete: "CASCADE",
@@ -125,7 +125,7 @@ export function UserAttendsClass(U: any, C: any) {
     });
 
     C.belongsToMany(U, {
-        through: "user_attends_class",
+        through: UAC,
         foreignKey: "classID",
 
         onDelete: "CASCADE",
@@ -133,7 +133,7 @@ export function UserAttendsClass(U: any, C: any) {
     });
 }
 
-export function UserDoesAnswersTask(U: any, T: any, UAT: any) {
+export function UserDoesAnswerTask(U: any, T: any, UAT: any) {
     U.belongsToMany(T, {
         through: UAT,
         foreignKey: "userID",
