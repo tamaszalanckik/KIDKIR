@@ -12,15 +12,15 @@ export function UserHasCustomization(U: any, C: any) {
 }
 
 export function UserLoggedInWithSession(U: any, S: any) {
-    S.hasOne(U, {
-        foreignKey: "sessionID",
+    S.belongsTo(U, {
+        foreignKey: "userID",
+    });
+    
+    U.hasOne(S, {
+        foreignKey: "userID",
 
         onDelete: "SET NULL",
         onUpdate: "CASCADE",
-    });
-
-    U.belongsTo(S, {
-        foreignKey: "sessionID",
     });
 }
 
