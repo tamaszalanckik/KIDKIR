@@ -104,14 +104,14 @@ export function TaskIsPickTask(T: any, P: any) {
 
 export function PickTaskIncludesAnswer(P: any, A: any) {
     A.belongsTo(P, {
-        foreignKey: "taskID",
+        foreignKey: "pick_taskID",
 
         onDelete: "CASCADE",
         onUpdate: "CASCADE",
     });
 
     P.hasMany(A, {
-        foreignKey: "taskID",
+        foreignKey: "pick_taskID",
     });
 }
 
