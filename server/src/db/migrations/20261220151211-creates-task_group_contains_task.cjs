@@ -5,7 +5,7 @@ module.exports = {
   async up (queryInterface, Sequelize) {
     await queryInterface.createTable("task_group_contains_task", {
       task_groupID: {
-        type: DataTypes.INTEGER, 
+        type: Sequelize.UUID, 
         primaryKey: true,
         references: {
           model: "task_groups", 
@@ -15,7 +15,7 @@ module.exports = {
         onUpdate: "CASCADE"
       },
       taskID: {
-        type: Sequelize.DATE, 
+        type: Sequelize.UUID, 
         primaryKey: true,
         references: {
           model: "tasks", 
@@ -25,10 +25,10 @@ module.exports = {
         onUpdate: "CASCADE"
       },
       createdAt: {
-        type: DataTypes.DATE,
+        type: Sequelize.DATE,
       },
       updatedAt: {
-        type: DataTypes.DATE,
+        type: Sequelize.DATE,
       }
     });
   },

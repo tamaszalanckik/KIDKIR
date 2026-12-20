@@ -2,7 +2,7 @@
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
-   async up (queryInterface, Sequelize) {
+  async up (queryInterface, Sequelize) {
     await queryInterface.createTable("user_answer_task", { 
       userID: {
         type: Sequelize.UUID,
@@ -15,7 +15,7 @@ module.exports = {
         onDelete: "CASCADE"
       },
       taskID: {
-        type: Sequelize.UUDID,
+        type: Sequelize.UUID,
         primaryKey: true,
         references: {
           model: "tasks",
