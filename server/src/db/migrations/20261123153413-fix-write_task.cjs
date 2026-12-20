@@ -14,7 +14,7 @@ module.exports = {
         });
     },
 
-    async down(queryInterface, Sequelize) {
+    async down(queryInterface, _) {
         await queryInterface.removeColumn("write_tasks", "answer_value");
 
         await queryInterface.removeColumn("write_tasks", "answer_description");
