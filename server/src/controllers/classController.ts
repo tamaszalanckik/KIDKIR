@@ -59,3 +59,11 @@ export async function declineInvitation(req:Request, res:Response, next:NextFunc
     if(invitationResponse === 0) throw new BadRequestError("There is no invitation to this usr into this class");
     return res.status(200).json({ message : "Invitation declined." });
 }
+
+export async function getClassDetails(req:Request, res:Response, next:NextFunction) {
+    const classID = res.locals.classID;
+
+    const classDetailsResponse = await classService.getClassDetails(classID);
+    const classDetails = classDetailsResponse.dataValues;
+    return res.status(200).json(classDetailsResponse);
+}
