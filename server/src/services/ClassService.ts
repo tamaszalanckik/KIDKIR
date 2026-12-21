@@ -1,4 +1,4 @@
-import type { ClassRepository } from "../repositories/ClassRepository";
+import type { ClassRepository } from "../repositories";
 
 export class ClassService {
     private repository;
@@ -9,5 +9,9 @@ export class ClassService {
 
     async createClass(name:string, teacherID:string) {
         return await this.repository.createClass(name, teacherID);
+    }
+
+    async getClass(name:string, teacherID:string) {
+        return await this.repository.getClass(name, teacherID);
     }
 }

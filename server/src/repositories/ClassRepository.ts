@@ -14,10 +14,23 @@ export class ClassRepository {
                 name,
                 teacherID,
             });
-        } catch (error:any) {
+        } catch (error) {
             if (error instanceof UniqueConstraintError) {
                 throw new BadRequestError("There is already a class with this name under this teacher." + error.message, { status : 409 });
             }
+            throw new DBError(error as Error);
+        }
+    }
+
+    async getClass(name:string, teacherID:string) {
+        try {
+            return await this.model.findOne({
+                where : {
+                    name,
+                    teacherID,
+                }
+            });
+        } catch (error) {
             throw new DBError(error as Error);
         }
     }
