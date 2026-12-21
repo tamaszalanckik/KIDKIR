@@ -35,7 +35,7 @@ export async function isActive(
 }
 
 export function hasRole(roles:string[]) {
-    return async (req: Request, res: Response, next: NextFunction,) => {
+    return async (req: Request, res: Response, next: NextFunction) => {
         const response = await userService.getUserFromID(res.locals.userID);
         if (!response) 
             throw new NotFoundError("There is no user with this identifier.");

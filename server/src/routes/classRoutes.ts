@@ -1,9 +1,13 @@
 import { Router } from "express";
-import { createClass } from "../controllers/classController";
+import { createClass, inviteToClass, acceptInvitation, declineInvitation } from "../controllers/classController";
 import { hasRole } from "../middlewares/authMiddleware";
+import { getClassID } from "../middlewares/classMiddleware";
 
 const router = Router();
 
 router.post("/create", hasRole(["teacher"]), createClass);
+router.post("/invite", hasRole(["teacher"]), inviteToClass);
+router.patch("/invite/accept", hasRole(["student"]), getClassID, acceptInvitation);
+router.delete("/invite/decline", hasRole(["student"]), getClassID,  declineInvitation);
 
 export default router;

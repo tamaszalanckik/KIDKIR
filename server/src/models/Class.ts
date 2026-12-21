@@ -15,11 +15,21 @@ export default (sequelize: Sequelize) => {
                 type: DataTypes.STRING,
                 allowNull: false,
             },
+            teacherID: {
+                type : DataTypes.UUID,
+                allowNull : false,
+            },
         },
         {
             sequelize,
             modelName: "Class",
             tableName: "classes",
+            indexes : [
+                {
+                    unique : true,
+                    fields : ["name", "teacherID"],
+                }
+            ],
         },
     );
 
