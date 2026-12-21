@@ -75,4 +75,16 @@ export default class UserRepository {
             throw new DBError(error as Error);
         }
     }
+
+    async getUserDetails(ID:string) {
+        try {
+            return await this.model.findOne({
+                where : { ID },
+                attributes : ["username", "email", "role"]
+            });
+        } catch (error) {
+            throw new DBError(error as Error);
+        }
+
+    }
 }
