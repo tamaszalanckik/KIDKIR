@@ -34,4 +34,32 @@ export class ClassRepository {
             throw new DBError(error as Error);
         }
     }
+
+    async getClassDetails(classID:string) {
+        try {
+            return await this.model.findOne({
+                where : {
+                    ID : classID
+                },
+                include : [
+                    {
+                        association: "teacher",
+
+                        attributes: ["username", "email", "role"],
+                    },
+                    {
+                        association : "users",
+
+                        attributes : ["username", "email", "role"],
+                        through: { attributes: [] }
+                    },
+                ],
+                attributes : {
+                    exclude : ["ID", "teacherID", "createdAt", "updatedAt"]
+                }
+            });
+        } catch (error) {
+            throw new DBError(error as Error);
+        }
+    }
 }

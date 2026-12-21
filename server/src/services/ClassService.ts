@@ -14,4 +14,8 @@ export class ClassService {
     async getClass(name:string, teacherID:string) {
         return await this.repository.getClass(name, teacherID);
     }
+
+    async getClassDetails(classID:string) {
+        return await this.repository.getClassDetails(classID);
+    }
 }

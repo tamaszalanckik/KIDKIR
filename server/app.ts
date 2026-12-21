@@ -36,10 +36,9 @@ const api = express();
 app.use("/api", api);
 
 import { authRoutes, classRoutes } from "./src/routes/";
-import { isActive } from "./src/middlewares/authMiddleware";
 
 api.use("/auth", authRoutes);
 
-api.use("/class", isActive, classRoutes);
+api.use("/class", classRoutes);
 
 app.use(...errorMiddleware);

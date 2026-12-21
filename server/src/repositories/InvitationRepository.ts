@@ -1,3 +1,4 @@
+import { where } from "sequelize";
 import { DBError } from "../errors";
 
 export class InvitationRepository {

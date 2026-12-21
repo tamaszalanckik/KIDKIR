@@ -28,6 +28,7 @@ export function UserTeachesClass(U: any, C: any) {
     C.belongsTo(U, {
         foreignKey: "teacherID",
 
+        as : "teacher",
         onDelete: "CASCADE",
         onUpdate: "CASCADE",
     });
@@ -120,6 +121,8 @@ export function UserDoesAttendClass(U: any, C: any, UAC: any) {
         through: UAC,
         foreignKey: "userID",
 
+        as : "classes",
+
         onDelete: "CASCADE",
         onUpdate: "CASCADE",
     });
@@ -127,6 +130,8 @@ export function UserDoesAttendClass(U: any, C: any, UAC: any) {
     C.belongsToMany(U, {
         through: UAC,
         foreignKey: "classID",
+
+        as : "users",
 
         onDelete: "CASCADE",
         onUpdate: "CASCADE",
