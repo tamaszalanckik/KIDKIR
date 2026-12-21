@@ -7,11 +7,12 @@ export class SessionRepository {
         this.model = model;
     }
 
-    async createSession(sessionID: string, maxage: number) {
+    async createSession(sessionID: string, maxage: number, userID: string) {
         try {
             return await this.model.create({
                 expires_in: maxage,
                 session: sessionID,
+                userID,
             });
         } catch (error) {
             throw new DBError(error as Error);
@@ -30,11 +31,11 @@ export class SessionRepository {
         }
     }
 
-    async getSession(id: string) {
+    async getSessionFromUserID(id: string) {
         try {
             return await this.model.getOne({
                 where: {
-                    ID: id,
+                    userID: id,
                 },
             });
         } catch (error) {

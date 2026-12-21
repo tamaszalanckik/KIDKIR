@@ -16,13 +16,13 @@ export async function createSession(req: Request, res: Response, id: string) {
         session = await sessionService.createSession(
             req.sessionID,
             req.session.cookie.maxAge!,
+            id,
         );
-    } catch (error) {
+    } catch (error: any) {
         throw new BadRequestError(
             "There is a user already logged in from this device.",
         );
     }
-    await userService.addSession(session.dataValues.ID, id);
 
     const hash = createHmac("sha256", process.env.CRYPTO_SECRET!)
         .update(`${Math.random() * Number(process.env.CRYPTO_NUMBER!)}`)
