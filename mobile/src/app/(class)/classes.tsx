@@ -11,7 +11,7 @@ export default function Classes() {
 
     useEffect(() => {
         const handler = async () => {
-            const response = await getClasses(setClasses);
+            const response = await getClasses(setClasses, "classes");
             
             response.map((curr: Toast, index: number) => showToast(curr, index));
         }

@@ -6,8 +6,8 @@ import Toast from "@/interfaces/toast";
 import { Dispatch, SetStateAction } from "react";
 import { errHandler, resHandler } from "@/utils/toastHandler";
 
-export async function getClasses(setClasses: Dispatch<SetStateAction<Class[]>>): Promise<Toast[]> {
-    const response = axios.get(`${BASE_URL}/classes`, {
+export async function getClasses(setClasses: Dispatch<SetStateAction<Class[]>>, uriPath: string): Promise<Toast[]> {
+    const response = axios.get(`${BASE_URL}/${uriPath}`, {
         headers: {
             "Session": auth.session
         }
@@ -15,9 +15,7 @@ export async function getClasses(setClasses: Dispatch<SetStateAction<Class[]>>):
     .then((res: AxiosResponse) => {
         const { classes } = res.data;
 
-        if (classes.length != 0) {
-            setClasses(classes);
-        }
+        setClasses(classes);
 
         return resHandler(res);
     })
