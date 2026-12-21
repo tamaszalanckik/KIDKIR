@@ -34,5 +34,28 @@ export async function inviteToClass(req:Request, res:Response, next:NextFunction
 
     await invitationService.createInvitation(classID, studentID);
 
-    return res.status(200).json({ message : "Invitation sent.", to : studentIdentifier, into : className });
+    const teacherResponse = await userService.getUserFromID(teacherID);
+    const teacherName = teacherResponse.dataValues.username;
+
+    return res.status(200).json({ message : "Invitation sent.", to : studentIdentifier, into : className, from : teacherName });
+}
+
+export async function acceptInvitation(req:Request, res:Response, next:NextFunction) {
+    const studentID = res.locals.userID;
+    const classID = res.locals.classID;
+
+    const invitationResponse = await invitationService.acceptInvitation(classID, studentID);
+    if(invitationResponse === 0) throw new BadRequestError("There is no invitation to this usr into this class");
+    
+    return res.status(200).json({ message : "Invitation accepted.", invitationResponse });
+}
+
+export async function declineInvitation(req:Request, res:Response, next:NextFunction) {
+    const studentID = res.locals.userID;
+    const classID = res.locals.classID;
+
+    const invitationResponse = await invitationService.declineInvitation(classID, studentID);
+
+    if(invitationResponse === 0) throw new BadRequestError("There is no invitation to this usr into this class");
+    return res.status(200).json({ message : "Invitation declined.", invitationResponse });
 }

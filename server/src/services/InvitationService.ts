@@ -10,4 +10,12 @@ export class InvitationService {
     async createInvitation(classID:string, studentID:string) {
         return await this.repository.createInvitation(classID, studentID);
     }
+
+    async acceptInvitation(classID:string, studentID:string) {
+        return await this.repository.acceptInvitation(classID, studentID);
+    }
+
+    async declineInvitation(classID:string, studentID:string) {
+        return await this.repository.declineInvitation(classID, studentID);
+    }
 }
