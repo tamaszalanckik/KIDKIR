@@ -32,7 +32,7 @@ export function UserTeachesClass(U: any, C: any) {
         onUpdate: "CASCADE",
     });
 
-    U.hasOne(C, {
+    U.hasMany(C, {
         foreignKey: "teacherID",
     });
 }

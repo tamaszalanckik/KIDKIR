@@ -1,4 +1,5 @@
-import { DBError } from "../errors";
+import { UniqueConstraintError } from "sequelize";
+import { BadRequestError, DBError } from "../errors";
 
 export class ClassRepository {
     private model;
@@ -9,11 +10,14 @@ export class ClassRepository {
 
     async createClass(name:string, teacherID:string) {
         try {
-            return this.model.create({
+            return await this.model.create({
                 name,
                 teacherID,
             });
-        } catch (error) {
+        } catch (error:any) {
+            if (error instanceof UniqueConstraintError) {
+                throw new BadRequestError("There is already a class with this name under this teacher." + error.message, { status : 409 });
+            }
             throw new DBError(error as Error);
         }
     }
