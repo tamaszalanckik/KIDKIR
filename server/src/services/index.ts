@@ -1,15 +1,25 @@
 import db from "../db";
 
 import { UserService } from "./UserService";
-
-import { UserRepository } from "../repositories";
-import { SessionRepository } from "../repositories/SessionRepository";
 import { SessionService } from "./SessionService";
+import { ClassService } from "./ClassService";
+
+import { 
+    UserRepository, 
+    SessionRepository, 
+    ClassRepository,
+} from "../repositories";
 
 const userRepository = new UserRepository(db.Users);
 const sessionRepository = new SessionRepository(db.Sessions);
+const classRepository = new ClassRepository(db.Classes);
 
 const userService = new UserService(userRepository);
 const sessionService = new SessionService(sessionRepository);
+const classService = new ClassService(classRepository);
 
-export { userService, sessionService };
+export { 
+    userService, 
+    sessionService,
+    classService,
+};

@@ -18,7 +18,7 @@ export async function createSession(req: Request, res: Response, id: string) {
             req.session.cookie.maxAge!,
             id,
         );
-    } catch (error: any) {
+    } catch (error) {
         throw new BadRequestError(
             "There is a user already logged in from this device.",
         );
