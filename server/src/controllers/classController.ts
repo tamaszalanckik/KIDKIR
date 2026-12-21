@@ -47,7 +47,7 @@ export async function acceptInvitation(req:Request, res:Response, next:NextFunct
     const invitationResponse = await invitationService.acceptInvitation(classID, studentID);
     if(invitationResponse === 0) throw new BadRequestError("There is no invitation to this usr into this class");
     
-    return res.status(200).json({ message : "Invitation accepted.", invitationResponse });
+    return res.status(200).json({ message : "Invitation accepted." });
 }
 
 export async function declineInvitation(req:Request, res:Response, next:NextFunction) {
@@ -57,5 +57,5 @@ export async function declineInvitation(req:Request, res:Response, next:NextFunc
     const invitationResponse = await invitationService.declineInvitation(classID, studentID);
 
     if(invitationResponse === 0) throw new BadRequestError("There is no invitation to this usr into this class");
-    return res.status(200).json({ message : "Invitation declined.", invitationResponse });
+    return res.status(200).json({ message : "Invitation declined." });
 }
