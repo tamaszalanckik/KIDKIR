@@ -1,7 +1,7 @@
 import { regist } from "@/api/registHandler";
 import { useRef, useState } from "react";
 import { Text, TextInput, Button } from "react-native";
-import ToastOption from "../../interfaces/toast";
+import Toast from "../../interfaces/toast";
 import { showToast } from "@/utils/toast";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "@/styles/global";
@@ -27,7 +27,7 @@ export default function Registration(){
 
         const response = await regist(data);
 
-        response.map((curr: ToastOption, index: number) => showToast(curr, index));
+        response.map((curr: Toast, index: number) => showToast(curr, index));
     }
 
     return (

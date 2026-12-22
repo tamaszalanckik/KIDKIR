@@ -11,13 +11,13 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 export default function Classes() {
     const [classes, setClasses] = useState<Class[]>([]);
 
-    useEffect(() => {
-        const handler = async () => {
-            const response = await getClasses(setClasses, "classes");
-            
-            response.map((curr: Toast, index: number) => showToast(curr, index));
-        }
+    const handler = async () => {
+        const response = await getClasses(setClasses, "classes");
+        
+        response.map((curr: Toast, index: number) => showToast(curr, index));
+    }
 
+    useEffect(() => {
         handler();
     }, []);
 

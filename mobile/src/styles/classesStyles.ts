@@ -16,5 +16,8 @@ export const classesStyles = StyleSheet.create({
         padding: 20,
         backgroundColor: colorPicker(6),
         boxShadow: "2px 2px 3px black",
+    },
+    buttonContainer: {
+        marginTop: 10,
     }
 });
