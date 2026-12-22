@@ -1,4 +1,5 @@
 import { NativeTabs } from "expo-router/native-tabs";
+
 import Toast from "react-native-toast-message";
 
 export default function AuthLayout(){
@@ -9,7 +10,7 @@ export default function AuthLayout(){
                     <NativeTabs.Trigger.Label>Classes</NativeTabs.Trigger.Label>
                     <NativeTabs.Trigger.Icon sf="square" md="square" />
                 </NativeTabs.Trigger>
-                <NativeTabs.Trigger name="invitation" >
+                <NativeTabs.Trigger name="invitations" >
                     <NativeTabs.Trigger.Label>Invitations</NativeTabs.Trigger.Label>
                     <NativeTabs.Trigger.Icon sf="circle" md="circle" />
                 </NativeTabs.Trigger>
