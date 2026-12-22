@@ -19,8 +19,8 @@ export default function Invitations() {
         response.map((curr: Toast, index: number) => showToast(curr, index));
     }
 
-    const handleInvite = async (curr: Class, uriPath: string) => {
-        const response = await handleInvitation(curr, uriPath);
+    const handleInvite = async (curr: Class, uriPath: string, method: "patch" | "delete") => {
+        const response = await handleInvitation(curr, uriPath, method);
 
         response.map((curr: Toast, index: number) => showToast(curr, index));
         handler();
@@ -41,15 +41,15 @@ export default function Invitations() {
                         </SafeAreaView>
                     ) : (
                         invitations.map(curr => 
-                            <SafeAreaView style={classesStyles.class} key={curr.name + curr.teacherName} >
-                                <Text style={styles.title} >{curr.name}</Text>
+                            <SafeAreaView style={classesStyles.class} key={curr.className + curr.teacherName} >
+                                <Text style={styles.title} >{curr.className}</Text>
                                 <Text style={styles.text} >{curr.teacherName}</Text>
                                 <SafeAreaView>
                                     <SafeAreaView style={classesStyles.buttonContainer} >
-                                        <Button title="Accept" onPress={() => handleInvite(curr, "accept")} color={colorPicker(4)} />
+                                        <Button title="Accept" onPress={() => handleInvite(curr, "accept", "patch")} color={colorPicker(4)} />
                                     </SafeAreaView>
                                     <SafeAreaView style={classesStyles.buttonContainer} >
-                                        <Button title="Decline" onPress={() => handleInvite(curr, "decline")} color={colorPicker(4)} />
+                                        <Button title="Decline" onPress={() => handleInvite(curr, "decline", "delete")} color={colorPicker(4)} />
                                     </SafeAreaView>
                                 </SafeAreaView>
                             </SafeAreaView>

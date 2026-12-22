@@ -1,4 +1,4 @@
 export default interface Class {
-    name: string;
+    className: string;
     teacherName: string;
 }
