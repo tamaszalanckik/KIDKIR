@@ -1,7 +1,7 @@
+import { View } from "react-native";
+
 export default function UserDetails(){
     return (
-        <div>
-            
-        </div>
+        <View></View>
     )
 }
