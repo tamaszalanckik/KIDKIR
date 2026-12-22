@@ -4,7 +4,7 @@ import { Text, TextInput, Button } from "react-native";
 import ToastOption from "../../interfaces/toast";
 import { showToast } from "@/utils/toast";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { styles } from "@/styles/authStyles";
+import { styles } from "@/styles/global";
 import { colorPicker } from "@/styles/theme";
 
 export default function Registration(){
