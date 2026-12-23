@@ -19,7 +19,6 @@ export default function AuthLayout(){
                     <NativeTabs.Trigger.Icon sf="environments" md="source_environment" />
                 </NativeTabs.Trigger>
             </NativeTabs>
-            <Toast />
         </>
     );
 }

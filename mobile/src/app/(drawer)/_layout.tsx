@@ -1,22 +1,26 @@
 import { Drawer } from "expo-router/drawer";
+import Toast from "react-native-toast-message";
 
 export default function DrawerLayout(){
     return (
-        <Drawer >
-            <Drawer.Screen 
-                name="(class)"
-                options={{
-                    drawerLabel: "Home",
-                    title: "Home"
-                }}
-            />
-            <Drawer.Screen 
-                name="userDetails"
-                options={{
-                    drawerLabel: "My data",
-                    title: "My data"
-                }}
-            />
-        </Drawer>
+        <>
+            <Drawer>
+                <Drawer.Screen 
+                    name="(class)"
+                    options={{
+                        drawerLabel: "Home",
+                        title: "Home"
+                    }}
+                />
+                <Drawer.Screen 
+                    name="userDetails"
+                    options={{
+                        drawerLabel: "My data",
+                        title: "My data"
+                    }}
+                />
+            </Drawer>
+            <Toast />
+        </>
     )
 }

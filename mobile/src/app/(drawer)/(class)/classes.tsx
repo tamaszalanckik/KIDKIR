@@ -12,7 +12,7 @@ export default function Classes() {
     const [classes, setClasses] = useState<Class[]>([]);
 
     const handler = async () => {
-        const response = await getClasses(setClasses, "classes");
+        const response = await getClasses(setClasses, "attend");
         
         response.map((curr: Toast, index: number) => showToast(curr, index));
     }

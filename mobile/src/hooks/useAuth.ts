@@ -4,6 +4,7 @@ import { AxiosResponse } from "axios";
 export const auth: UserAuth = {
     session: null,
     username: null,
+    role: null,
     theme: "light"
 };
 
@@ -19,8 +20,9 @@ export const auth: UserAuth = {
 
 export function handleAuth(res: AxiosResponse): void{
     const { session } = res.headers;
-    const { username } = res.data;
+    const { username, role } = res.data;
 
     auth.session = session;
     auth.username = username;
+    auth.role = role;
 }

@@ -14,7 +14,7 @@ export default function Invitations() {
     const [invitations, setInvitations] = useState<Class[]>([]);
 
     const handler = async () => {
-        const response = await getClasses(setInvitations, "classes/invitations");
+        const response = await getClasses(setInvitations, "pending");
 
         response.map((curr: Toast, index: number) => showToast(curr, index));
     }

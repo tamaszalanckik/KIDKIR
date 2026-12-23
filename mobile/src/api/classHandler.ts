@@ -15,7 +15,7 @@ import { errHandler, resHandler } from "@/utils/toastHandler";
 */
 
 export async function getClasses(setClasses: Dispatch<SetStateAction<Class[]>>, uriPath: string): Promise<Toast[]> {
-    const response = axios.get(`${BASE_URL}/${uriPath}`, {
+    const response = axios.get(`${BASE_URL}/class/${uriPath}`, {
         headers: {
             "Session": auth.session
         }
