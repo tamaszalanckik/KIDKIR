@@ -62,4 +62,99 @@ export class ClassRepository {
             throw new DBError(error as Error);
         }
     }
+
+    async getPendingClasses(ID:string) {
+        try {
+            return await this.model.findAll({
+                attributes : ["name"],
+
+                include : [
+                    {
+                        association : "users",
+                        attributes: [],
+
+                        where : {
+                            ID
+                        },
+
+                        through : {
+                            attributes: [],
+                            where : {
+                                pending : true
+                            }
+                        }
+                    },
+                    {
+                        association : "teacher",
+                        attributes: ["username", "email"]
+                    }
+                ],
+            });
+        } catch (error) {
+            throw new DBError(error as Error);
+        }
+    }
+
+    async getAttendedClasses(ID:string) {
+        try {
+            return await this.model.findAll({
+                attributes : ["name"],
+
+                include : [
+                    {
+                        association : "users",
+                        attributes: [],
+
+                        where : {
+                            ID
+                        },
+
+                        through : {
+                            attributes: [],
+                            where : {
+                                pending : false
+                            }
+                        }
+                    },
+                    {
+                        association : "teacher",
+                        attributes: ["username", "email"]
+                    }
+                ],
+            });
+        } catch (error) {
+            throw new DBError(error as Error);
+        }
+    }
+
+    async getTeachedClasses(ID:string) {
+        try {
+            return await this.model.findAll({
+                attributes : ["name"],
+
+                include : [
+                    {
+                        association : "users",
+                        attributes: ["username", "email"],
+
+                        through : {
+                            attributes: ["pending"],
+                            as : "invitation"
+                        }
+                    },
+                    {
+                        association : "teacher",
+                        attributes: [],
+                        
+                        where : {
+                            ID
+                        },
+                        
+                    }
+                ],
+            });
+        } catch (error) {
+            throw new DBError(error as Error);
+        }
+    }
 }

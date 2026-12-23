@@ -18,4 +18,16 @@ export class ClassService {
     async getClassDetails(classID:string) {
         return await this.repository.getClassDetails(classID);
     }
+
+    async getAttendedClasses(ID:string) {
+        return await this.repository.getAttendedClasses(ID);
+    }
+
+    async getPendingClasses(ID:string) {
+        return await this.repository.getPendingClasses(ID);
+    }
+
+    async getTeachedClasses(ID:string) {
+        return await this.repository.getTeachedClasses(ID);
+    }
 }
