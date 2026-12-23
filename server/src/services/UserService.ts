@@ -55,4 +55,8 @@ export class UserService {
             role,
         );
     }
+
+    async getUserDetails(userID:string) {
+        return await this.repository.getUserDetails(userID);
+    }
 }
