@@ -26,3 +26,9 @@ export function handleAuth(res: AxiosResponse): void{
     auth.username = username;
     auth.role = role;
 }
+
+export function resetAuth(): void{
+    auth.session = null;
+    auth.username = null;
+    auth.role = null;
+}

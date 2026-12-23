@@ -6,6 +6,13 @@ export default function DrawerLayout(){
         <>
             <Drawer>
                 <Drawer.Screen 
+                    name="signOut"
+                    options={{
+                        drawerLabel: "Sign out",
+                        title: "Sign out"
+                    }}
+                />
+                <Drawer.Screen 
                     name="(class)"
                     options={{
                         drawerLabel: "Home",

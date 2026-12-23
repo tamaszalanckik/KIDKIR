@@ -1,6 +1,5 @@
+import { auth } from "@/hooks/useAuth";
 import { NativeTabs } from "expo-router/native-tabs";
-
-import Toast from "react-native-toast-message";
 
 export default function AuthLayout(){
     return (
@@ -10,14 +9,23 @@ export default function AuthLayout(){
                     <NativeTabs.Trigger.Label>Classes</NativeTabs.Trigger.Label>
                     <NativeTabs.Trigger.Icon sf="house" md="house" />
                 </NativeTabs.Trigger>
-                <NativeTabs.Trigger name="invitations" >
-                    <NativeTabs.Trigger.Label>Invitations</NativeTabs.Trigger.Label>
-                    <NativeTabs.Trigger.Icon sf="leaf" md="nest_eco_leaf" />
-                </NativeTabs.Trigger>
-                <NativeTabs.Trigger name="create">
-                    <NativeTabs.Trigger.Label>Create class</NativeTabs.Trigger.Label>
-                    <NativeTabs.Trigger.Icon sf="environments" md="source_environment" />
-                </NativeTabs.Trigger>
+                { auth.role == "student" ? (
+                    <NativeTabs.Trigger name="invitations" >
+                        <NativeTabs.Trigger.Label>Invitations</NativeTabs.Trigger.Label>
+                        <NativeTabs.Trigger.Icon sf="leaf" md="nest_eco_leaf" />
+                    </NativeTabs.Trigger>
+                ) : (
+                    <></>
+                )}
+
+                { auth.role == "teacher" ? (
+                    <NativeTabs.Trigger name="create">
+                        <NativeTabs.Trigger.Label>Create class</NativeTabs.Trigger.Label>
+                        <NativeTabs.Trigger.Icon sf="environments" md="source_environment" />
+                    </NativeTabs.Trigger>
+                ) : (
+                    <></>
+                )}
             </NativeTabs>
         </>
     );
