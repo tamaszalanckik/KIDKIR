@@ -32,8 +32,8 @@ export default function Classes() {
                         </SafeAreaView>
                     ) : (
                         classes.map(curr => 
-                            <SafeAreaView style={classesStyles.class} key={curr.name + curr.teacherName} >
-                                <Text style={styles.title} >{curr.name}</Text>
+                            <SafeAreaView style={classesStyles.class} key={curr.className + curr.teacherName} >
+                                <Text style={styles.title} >{curr.className}</Text>
                                 <Text style={styles.text} >{curr.teacherName}</Text>
                             </SafeAreaView>
                         )

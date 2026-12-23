@@ -9,7 +9,7 @@ import { BASE_URL } from "./base";
  * This function gets the user login data then pass it to validation, if everything correct it sends it to server
  * 
  * @param data inclues a identifier: username or email, and a password
- * @returns Error list used for showing errors to users
+ * @returns Toast list used for showing errors, messages to users
  */
 
 export async function login(data: LoginUserData): Promise<Toast[]>{
