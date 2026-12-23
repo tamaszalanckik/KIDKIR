@@ -35,7 +35,7 @@ export default function Invitations() {
             <SafeAreaView style={{ ...styles.container, ...classesStyles.container }} >
                 <SafeAreaView style={{ ...styles.panel, ...classesStyles.panel }}>
                     <ScrollView style={{ paddingRight: 20 }} >
-                    { invitations.length == 0 ? (
+                    { invitations.length === 0 ? (
                         <SafeAreaView>
                             <Text style={styles.text} >No pending invitations available</Text>
                         </SafeAreaView>

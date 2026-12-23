@@ -9,7 +9,7 @@ export default function AuthLayout(){
                     <NativeTabs.Trigger.Label>Classes</NativeTabs.Trigger.Label>
                     <NativeTabs.Trigger.Icon sf="house" md="house" />
                 </NativeTabs.Trigger>
-                { auth.role == "student" ? (
+                { auth.role === "student" ? (
                     <NativeTabs.Trigger name="invitations" >
                         <NativeTabs.Trigger.Label>Invitations</NativeTabs.Trigger.Label>
                         <NativeTabs.Trigger.Icon sf="leaf" md="nest_eco_leaf" />
@@ -18,7 +18,7 @@ export default function AuthLayout(){
                     <></>
                 )}
 
-                { auth.role == "teacher" ? (
+                { auth.role === "teacher" ? (
                     <NativeTabs.Trigger name="create">
                         <NativeTabs.Trigger.Label>Create class</NativeTabs.Trigger.Label>
                         <NativeTabs.Trigger.Icon sf="environments" md="source_environment" />

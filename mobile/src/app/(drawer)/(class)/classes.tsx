@@ -38,7 +38,7 @@ export default function Classes() {
             <SafeAreaView style={{ ...styles.container, ...classesStyles.container }} >
                 <SafeAreaView style={{ ...styles.panel, ...classesStyles.panel }}>
                     <ScrollView style={{ paddingRight: 20 }} >
-                    { classes.length == 0 ? (
+                    { classes.length === 0 ? (
                         <SafeAreaView>
                             <Text style={styles.text} >You have not been joined to classes yet</Text>
                         </SafeAreaView>

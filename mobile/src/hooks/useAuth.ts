@@ -11,8 +11,7 @@ export const auth: UserAuth = {
 /**
  * This functions gets a response from server
  * Gets session from headers
- * Gets username from data
- *
+ * Gets username, role from data
  * Then saves it
  * 
  * @param res 
@@ -26,6 +25,10 @@ export function handleAuth(res: AxiosResponse): void{
     auth.username = username;
     auth.role = role;
 }
+
+/**
+ * This function resets the local auth variable.
+ */
 
 export function resetAuth(): void{
     auth.session = null;

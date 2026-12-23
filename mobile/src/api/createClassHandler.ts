@@ -46,7 +46,7 @@ export async function createClass(className: string): Promise<Toast[]>{
 function validate(className: string): Toast[]{
     const errors: Toast[] = [];
 
-    if(!className || className.trim() == "" || !classNameSchema.safeParse(className).success) {
+    if(!className || className.trim() === "" || !classNameSchema.safeParse(className).success) {
         errors.push({
             message: "Invalid class name",
             detail: "Must be between 4 and 25 character, only english and hungarian letters",
