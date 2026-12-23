@@ -63,7 +63,27 @@ export async function declineInvitation(req:Request, res:Response, next:NextFunc
 export async function getClassDetails(req:Request, res:Response, next:NextFunction) {
     const classID = res.locals.classID;
 
-    const classDetailsResponse = await classService.getClassDetails(classID);
-    const classDetails = classDetailsResponse.dataValues;
-    return res.status(200).json(classDetailsResponse);
+    const response = await classService.getClassDetails(classID);
+    return res.status(200).json(response);
+}
+
+export async function getAttendedClasses(req:Request, res:Response, next:NextFunction) {
+    const studentID = res.locals.userID;
+
+    const response = await classService.getAttendedClasses(studentID);
+    return res.status(200).json(response);
+}
+
+export async function getPendingClasses(req:Request, res:Response, next:NextFunction) {
+    const studentID = res.locals.userID;
+
+    const response = await classService.getPendingClasses(studentID);
+    return res.status(200).json(response);
+}
+
+export async function getTeachedClasses(req:Request, res:Response, next:NextFunction) {
+    const teacherID = res.locals.userID;
+
+    const response = await classService.getTeachedClasses(teacherID);
+    return res.status(200).json(response);
 }

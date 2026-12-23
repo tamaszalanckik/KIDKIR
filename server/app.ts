@@ -3,6 +3,8 @@ import session from "express-session";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 
+import { authRoutes, classRoutes } from "./src/routes/";
+
 import errorMiddleware from "./src/middlewares/errorMiddleware";
 
 export const app = express();
