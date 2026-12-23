@@ -7,14 +7,26 @@ import { showToast } from "@/utils/toast";
 import { useEffect, useState } from "react"
 import { ScrollView, Text } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
 
 export default function Classes() {
+    const router = useRouter();
     const [classes, setClasses] = useState<Class[]>([]);
 
     const handler = async () => {
         const response = await getClasses(setClasses, "attend");
         
         response.map((curr: Toast, index: number) => showToast(curr, index));
+    }
+
+    const onPress = (className: string, teacherName: string) => {
+        router.push({
+            pathname: "/classView",
+            params: {
+                className,
+                teacherName
+            }
+        });
     }
 
     useEffect(() => {
@@ -32,7 +44,7 @@ export default function Classes() {
                         </SafeAreaView>
                     ) : (
                         classes.map(curr => 
-                            <SafeAreaView style={classesStyles.class} key={curr.className + curr.teacherName} >
+                            <SafeAreaView onClick={() => onPress(curr.className, curr.teacherName)} style={classesStyles.class} key={curr.className + curr.teacherName} >
                                 <Text style={styles.title} >{curr.className}</Text>
                                 <Text style={styles.text} >{curr.teacherName}</Text>
                             </SafeAreaView>

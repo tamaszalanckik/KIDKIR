@@ -1,11 +1,11 @@
-export interface RegistUserData{
+export default interface RegistUserData{
     username: string;
     email: string;
     password: string;
     confirmPassword: string;
 }
 
-export interface LoginUserData{
+export default interface LoginUserData{
     identifier: string;
     password: string;
 }

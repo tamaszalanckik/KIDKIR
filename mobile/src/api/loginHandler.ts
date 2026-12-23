@@ -1,6 +1,6 @@
 import { handleAuth } from "@/hooks/useAuth";
 import Toast from "@/interfaces/toast";
-import { LoginUserData } from "@/interfaces/userData";
+import LoginUserData from "@/interfaces/userData";
 import { errHandler, resHandler } from "@/utils/toastHandler";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { BASE_URL } from "./base";

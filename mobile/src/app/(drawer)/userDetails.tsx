@@ -1,6 +1,6 @@
 import { getUserDetails } from "@/api/userDetailsHandler";
 import Toast from "@/interfaces/toast";
-import { UserDetails } from "@/interfaces/userDetails";
+import UserDetailsInterface from "@/interfaces/userDetails";
 import { classesStyles } from "@/styles/classesStyles";
 import { styles } from "@/styles/global";
 import { showToast } from "@/utils/toast";
@@ -9,7 +9,7 @@ import { Text } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 export default function UserDetails(){
-    const [user, setUser] = useState<UserDetails>();
+    const [user, setUser] = useState<UserDetailsInterface>();
 
     const handler = async () => {
         const response = await getUserDetails(setUser);

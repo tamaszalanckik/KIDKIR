@@ -1,12 +1,15 @@
 import { signOut } from "@/api/signOutHandler";
+import { useRouter } from "expo-router";
 import { useEffect } from "react";
 import { View } from "react-native";
 
-export function SignOut(){
+export default function SignOut(){
+    const router = useRouter();
+
     const handler = async () => {
         await signOut();
 
-        navigation.navigate("/");
+        router.push("/");
     }
 
     useEffect(() => {

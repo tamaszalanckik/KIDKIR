@@ -1,4 +1,4 @@
-import { RegistUserData } from "@/interfaces/userData";
+import RegistUserData from "@/interfaces/userData";
 import Toast from "@/interfaces/toast";
 import { emailSchema, passwordSchema, usernameSchema } from "@/schemas/userSchema";
 import axios, { AxiosError, AxiosResponse } from "axios";
