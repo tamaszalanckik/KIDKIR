@@ -1,10 +1,10 @@
 import { login } from "@/api/loginHandler";
 import { showToast } from "@/utils/toast";
 import { useRef, useState } from "react";
-import ToastOption from "../../interfaces/toast";
+import Toast from "../../interfaces/toast";
 import { Text, TextInput, Button } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { styles } from "@/styles/authStyles";
+import { styles } from "@/styles/global";
 import { colorPicker } from "@/styles/theme";
 
 export default function Login(){
@@ -21,7 +21,7 @@ export default function Login(){
 
         const response = await login(data);
 
-        response.map((curr: ToastOption, index: number) => showToast(curr, index));
+        response.map((curr: Toast, index: number) => showToast(curr, index));
     }
 
     return (

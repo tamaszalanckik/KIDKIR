@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
         paddingBottom: 35,
         paddingLeft: 35,
         boxShadow: "3px 3px 5px black",
-        borderRadius: "5px",
+        borderRadius: 5,
         backgroundColor: colorPicker(0),
     },
     input: {

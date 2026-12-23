@@ -1,9 +1,14 @@
+import { auth } from "@/hooks/useAuth";
 import { Redirect } from "expo-router";
 
 export default function Index() {
   return (
     <>
-      <Redirect href={"/login"} />
+      { !auth.session ? (
+        <Redirect href={"/classes"} />
+      ) : (
+        <Redirect href={"/login"} />
+      )}
     </>
   )
 }

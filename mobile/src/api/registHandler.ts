@@ -10,7 +10,7 @@ import { BASE_URL } from "./base";
  * This function gets the user registration data then pass it to validation, if everything correct it sends it to server
  * 
  * @param data includes: username, email, password, and a password confiramtion
- * @returns Error list used for showing errors to users
+ * @returns Toast list used for showing errors, messages to users
  */
 
 export async function regist(data: RegistUserData): Promise<Toast[]>{
