@@ -42,7 +42,7 @@ export function handleInvitation(curr: Class, uriPath: string, method: "patch" |
  */
 
 export function inviteStudent(studentIdentifier: string, className: string, router: ImperativeRouter): Promise<Toast[]> {
-    const response = axios.post(`${BASE_URL}/class/invite`, {
+    const response = axios.post(`${BASE_URL}/api/class/invite`, {
         studentIdentifier,
         className
     },
