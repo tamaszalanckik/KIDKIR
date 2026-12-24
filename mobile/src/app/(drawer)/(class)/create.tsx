@@ -3,15 +3,18 @@ import Toast from "@/interfaces/toast";
 import { styles } from "@/styles/global";
 import { colorPicker } from "@/styles/theme";
 import { showToast } from "@/utils/toast";
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Button, Text, TextInput } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 export default function Create(){
+    const router = useRouter();
+
     const [name, setName] = useState<string>("");
 
     const onSubmit = async () => {
-        const response = await createClass(name);
+        const response = await createClass(name, router);
         
         response.map((curr: Toast, index: number) => showToast(curr, index));
     }

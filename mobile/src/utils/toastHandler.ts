@@ -1,5 +1,7 @@
+import { resetAuth } from "@/hooks/useAuth";
 import Toast from "@/interfaces/toast";
 import { AxiosError, AxiosResponse } from "axios";
+import { ImperativeRouter } from "expo-router";
 
 /**
  * This function gets the response from server, gets message and detail then saves into a Toast object
@@ -24,10 +26,11 @@ export function resHandler(res: AxiosResponse): Toast[]{
  * This function gets an error from server or axios, creates a Toast object and saves the detail
  * 
  * @param err s response
+ * @param router routing if users authentication expires it redirects to login / registration
  * @returns Toast array
  */
 
-export function errHandler(err: AxiosError): Toast[]{
+export function errHandler(err: AxiosError, router: ImperativeRouter): Toast[]{
     const toast: Toast = {
         message: "",
         detail: "",
@@ -42,6 +45,13 @@ export function errHandler(err: AxiosError): Toast[]{
     }
     else{
         toast.message = err.message;
+    }
+
+    if (err.status === 401) {
+        resetAuth();
+        setTimeout(() => {
+            router.push("/");
+        });
     }
 
     return [toast];

@@ -1,3 +1,4 @@
+import { currClass } from "@/hooks/useClass";
 import { Drawer } from "expo-router/drawer";
 import Toast from "react-native-toast-message";
 
@@ -26,6 +27,17 @@ export default function DrawerLayout(){
                         title: "My data"
                     }}
                 />
+                { currClass.className !== "" && currClass.teacherName !== "" ? (
+                    <Drawer.Screen 
+                        name="(currclass)"
+                        options={{
+                            drawerLabel: "Lastly opened class",
+                            title: "Lastly opened class"
+                        }}
+                    />
+                ) : (
+                    <></>
+                )}
             </Drawer>
             <Toast />
         </>

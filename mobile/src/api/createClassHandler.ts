@@ -4,19 +4,21 @@ import axios, { AxiosError, AxiosResponse } from "axios";
 import { BASE_URL } from "./base";
 import { auth } from "@/hooks/useAuth";
 import { errHandler, resHandler } from "@/utils/toastHandler";
+import { ImperativeRouter } from "expo-router";
 
 /**
  * This function makes a post request for creating classes, after validation
  * 
  * @param className gets a class name
+ * @param router route for routing between pages
  * @returns Toast list used for showing errors, messages to users
  */
 
-export async function createClass(className: string): Promise<Toast[]>{
+export async function createClass(className: string, router: ImperativeRouter): Promise<Toast[]>{
     const errors = validate(className);
     if(errors.length !== 0) return errors;
 
-    const response = axios.post(`${BASE_URL}/class/create`, 
+    const response = axios.post(`${BASE_URL}/api/class/create`, 
         {
             name: className
         },
@@ -29,7 +31,7 @@ export async function createClass(className: string): Promise<Toast[]>{
         return resHandler(res);
     })
     .catch((err: AxiosError) => {
-        return errHandler(err);
+        return errHandler(err, router);
     });
 
     return response;
