@@ -22,9 +22,7 @@ export async function getUserDetails(setUser: Dispatch<SetStateAction<UserDetail
         }
     })
     .then((res: AxiosResponse) => {
-        const { details } = res.data;
-
-        setUser(details);
+        setUser(res.data);
 
         return resHandler(res);
     })

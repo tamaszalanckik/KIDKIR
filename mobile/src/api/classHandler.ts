@@ -23,9 +23,7 @@ export async function getClasses(setClasses: Dispatch<SetStateAction<Class[]>>, 
         }
     })
     .then((res: AxiosResponse) => {
-        const { classes } = res.data;
-
-        setClasses(classes);
+        setClasses(res.data);
 
         return resHandler(res);
     })
