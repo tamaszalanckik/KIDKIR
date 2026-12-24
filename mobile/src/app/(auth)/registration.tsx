@@ -6,8 +6,11 @@ import { showToast } from "@/utils/toast";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "@/styles/global";
 import { colorPicker } from "@/styles/theme";
+import { useRouter } from "expo-router";
 
 export default function Registration(){
+    const router = useRouter();
+
     const [username, setUsername] = useState<string>("");
     const [email, setEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
@@ -25,7 +28,7 @@ export default function Registration(){
             confirmPassword
         }
 
-        const response = await regist(data);
+        const response = await regist(data, router);
 
         response.map((curr: Toast, index: number) => showToast(curr, index));
     }

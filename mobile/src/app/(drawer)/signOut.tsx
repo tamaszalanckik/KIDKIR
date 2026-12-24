@@ -7,9 +7,7 @@ export default function SignOut(){
     const router = useRouter();
 
     const handler = async () => {
-        await signOut();
-
-        router.push("/");
+        await signOut(router);
     }
 
     useEffect(() => {

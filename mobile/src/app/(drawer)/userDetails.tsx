@@ -4,15 +4,18 @@ import UserDetailsInterface from "@/interfaces/userDetails";
 import { classesStyles } from "@/styles/classesStyles";
 import { styles } from "@/styles/global";
 import { showToast } from "@/utils/toast";
+import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Text } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 export default function UserDetails(){
+    const router = useRouter();
+
     const [user, setUser] = useState<UserDetailsInterface>();
 
     const handler = async () => {
-        const response = await getUserDetails(setUser);
+        const response = await getUserDetails(setUser, router);
 
         response.map((curr: Toast, index: number) => showToast(curr, index));
     }
