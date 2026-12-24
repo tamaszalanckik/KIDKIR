@@ -1,5 +1,5 @@
 export default interface UserDetails {
-    name: string;
+    username: string;
     email: string;
     role: string;
 }

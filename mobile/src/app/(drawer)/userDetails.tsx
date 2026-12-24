@@ -29,7 +29,7 @@ export default function UserDetails(){
             <SafeAreaView style={{ ...styles.container, ...classesStyles.container }} >
                 <SafeAreaView style={{ ...styles.panel, ...classesStyles.panel }}>
                     <Text style={styles.title} >username</Text>
-                    <Text style={styles.text} >{user?.name}</Text>
+                    <Text style={styles.text} >{user?.username}</Text>
 
                     <Text style={styles.title} >email</Text>
                     <Text style={styles.text} >{user?.email}</Text>
