@@ -5,9 +5,9 @@ export default function Index() {
   return (
     <>
       { !auth.session ? (
-        <Redirect href={"/classes"} />
-      ) : (
         <Redirect href={"/login"} />
+      ) : (
+        <Redirect href={"/classes"} />
       )}
     </>
   )

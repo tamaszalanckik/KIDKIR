@@ -5,15 +5,17 @@ import axios, { AxiosError, AxiosResponse } from "axios";
 import { handleAuth } from "@/hooks/useAuth";
 import { errHandler, resHandler } from "@/utils/toastHandler";
 import { BASE_URL } from "./base";
+import { ImperativeRouter } from "expo-router";
 
 /**
- * This function gets the user registration data then pass it to validation, if everything correct it sends it to server
+ * This function gets the user registration data then pass it to validation, if everything correct it sends it to server, then redirects to classes
  * 
  * @param data includes: username, email, password, and a password confiramtion
+ * @param router route for routing between pages
  * @returns Toast list used for showing errors, messages to users
  */
 
-export async function regist(data: RegistUserData): Promise<Toast[]>{
+export async function regist(data: RegistUserData, router: ImperativeRouter): Promise<Toast[]>{
     const errors = validate(data);
     if(errors.length !== 0) return errors;
 
@@ -21,10 +23,12 @@ export async function regist(data: RegistUserData): Promise<Toast[]>{
     .then((res: AxiosResponse) => {
         handleAuth(res);
 
+        router.push("/");
+
         return resHandler(res);
     })
     .catch((err: AxiosError) => {
-        return errHandler(err);
+        return errHandler(err, router);
     });
 
     return response;

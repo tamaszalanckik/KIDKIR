@@ -6,21 +6,24 @@ import { classesStyles } from "@/styles/classesStyles";
 import { styles } from "@/styles/global";
 import { colorPicker } from "@/styles/theme";
 import { showToast } from "@/utils/toast";
+import { useRouter } from "expo-router";
 import { useEffect, useState } from "react"
 import { Button, ScrollView, Text } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 export default function Invitations() {
+    const router = useRouter();
+
     const [invitations, setInvitations] = useState<Class[]>([]);
 
     const handler = async () => {
-        const response = await getClasses(setInvitations, "pending");
+        const response = await getClasses(setInvitations, "pending", router);
 
         response.map((curr: Toast, index: number) => showToast(curr, index));
     }
 
     const handleInvite = async (curr: Class, uriPath: string, method: "patch" | "delete") => {
-        const response = await handleInvitation(curr, uriPath, method);
+        const response = await handleInvitation(curr, uriPath, method, router);
 
         response.map((curr: Toast, index: number) => showToast(curr, index));
         handler();

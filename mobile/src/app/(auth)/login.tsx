@@ -6,8 +6,11 @@ import { Text, TextInput, Button } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "@/styles/global";
 import { colorPicker } from "@/styles/theme";
+import { useRouter } from "expo-router";
 
 export default function Login(){
+    const router = useRouter();
+
     const [identifier, setIdentifier] = useState<string>("");
     const [password, setPassword] = useState<string>("");
 
@@ -19,7 +22,7 @@ export default function Login(){
             password,
         }
 
-        const response = await login(data);
+        const response = await login(data, router);
 
         response.map((curr: Toast, index: number) => showToast(curr, index));
     }
