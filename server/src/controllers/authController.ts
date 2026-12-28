@@ -35,7 +35,7 @@ export async function login(req: Request, res: Response, next: NextFunction) {
 
     return res
         .status(200)
-        .json({ message: "Logged in successfully.", username: user.username });
+        .json({ message: "Logged in successfully.", username: user.username, role : user.role });
 }
 
 export async function logout(req: Request, res: Response, next: NextFunction) {
@@ -78,5 +78,26 @@ export async function register(
         .json({
             message: "Registered successfully.",
             username: response.username,
+            role : response.role
+        });
+}
+
+export async function validation(
+    req: Request,
+    res: Response,
+    next: NextFunction,
+) {
+    const userID = res.locals.userID;
+    const response = await userService.getUserFromID(userID);
+    if (!response) 
+            throw new NotFoundError("There is no user with this identifier.");
+
+    const user = response.dataValues;
+    return res
+        .status(200)
+        .json({
+            message: "Validated successfully.",
+            username: user.username,
+            role : user.role
         });
 }
