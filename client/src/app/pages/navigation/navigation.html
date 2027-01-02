@@ -1,3 +1,9 @@
-<input type="button" value="Bejelentkezés" routerLink="login">
-<input type="button" value="Regisztráció" routerLink="registration">
-<input type="button" (click)="logout()" value="Kijelentkezés">
+@if (!this.authService.session()) 
+{
+    <input type="button" value="Bejelentkezés" routerLink="login">
+    <input type="button" value="Regisztráció" routerLink="registration">
+}
+@if (this.authService.session()) {
+
+    <input type="button" (click)="logout()" value="Kijelentkezés">
+}

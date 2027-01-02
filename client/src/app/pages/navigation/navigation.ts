@@ -1,6 +1,7 @@
 import { Component, inject } from "@angular/core";
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { AuthService } from "../../services/auth-service";
+
 
 @Component({
     imports: [RouterLink],
@@ -10,8 +11,13 @@ import { AuthService } from "../../services/auth-service";
 })
 export class Navigation {
     protected readonly authService = inject(AuthService)
+    protected readonly router = inject(Router);
 
     logout(){
-        this.authService.logout().subscribe({})
+        this.authService.logout().subscribe({
+            next: () => {
+                this.router.navigate([""])
+            },
+        });
     }
 }

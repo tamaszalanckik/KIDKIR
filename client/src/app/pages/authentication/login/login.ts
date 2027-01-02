@@ -39,6 +39,7 @@ export class Login {
                 this.authService.session.set(res.headers.get("session") ?? "")
                 if(res.status == 200){
                     this.errorMessage.set("Sikeres bejelentkezés!");
+                    this.router.navigate(["/home"]);
                 }
             },
             error: (err) => {
